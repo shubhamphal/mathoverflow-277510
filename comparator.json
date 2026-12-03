@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Mathoverflow277510.cat0_barycenter_theory",
+    "Mathoverflow277510.eucCone_metric_axioms",
+    "Mathoverflow277510.mathoverflow_277510_cat0_disproof",
+    "Mathoverflow277510.hypCone_metric_axioms",
+    "Mathoverflow277510.hyperboloid_metric_axioms",
+    "Mathoverflow277510.warped_cone_riemannian_and_cat_structure",
+    "Mathoverflow277510.riemannian_barycenter_and_exhaustion_disproof",
+    "Mathoverflow277510.euclidean_cone_and_cosine_criterion",
+    "Mathoverflow277510.circumradius_barycenter_exhaustion_iff",
+    "Mathoverflow277510.jung_critical_diameter_and_support_staircase",
+    "Mathoverflow277510.hyperbolic_convex_open_barycenter"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,220 @@
+version: "v0.4"
+
+project:
+  name: "mathoverflow-277510"
+  description: >-
+    Lean 4 / Mathlib formalization of the companion paper
+    paper/mathoverflow_277510.tex resolving MathOverflow question 277510
+    (seub, July 29, 2017) in the negative for both smooth simply connected
+    incomplete uniquely geodesic Riemannian manifolds of strictly negative
+    sectional curvature (in every dimension n >= 3) and locally compact
+    uniquely geodesic CAT(0) metric spaces, while classifying barycenter
+    existence and compact geodesically convex exhaustions on hyperbolic warped
+    cones X_Omega = (0, infinity) x Omega with metric dr^2 + sinh^2(r) |dv|^2
+    and punctured Euclidean cones C_0*(Omega) over open convex links Omega in
+    R^k of diameter < pi. Proves global CAT(-1) and CAT(0) comparison, exact
+    Levi-Civita arc-length and global C^2 geodesic uniqueness, sectional
+    curvature -coth^2 r <= K <= -1 < 0, regular-simplex counterexamples with
+    non-exhaustion and finite-time negative gradient-flow escape, the
+    curvature-independent directional-cosine criterion, the six-way
+    circumradius equivalence rad(Omega) <= pi/2, the Jung critical diameter
+    D_*(m) = pi*sqrt(m/(2*(m-1))) (including the dimension-2 positive theorem)
+    and infinite support-size staircase, general CAT(0) barycenter theory and
+    completion criterion, and a positive Beltrami-Klein theorem for all open
+    geodesically convex subsets of constant-curvature hyperbolic space H^n.
+  authors:
+    - "Shubham Milind Phal"
+    - "Gemini (Google DeepMind)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Shubham Milind Phal"
+
+classification:
+  arxiv: ["math.DG", "math.MG"]
+  msc2020: ["53C20", "53C22", "49Q20", "51F99", "52A40"]
+
+sources:
+  - title: "Barycenters and Compact Convex Exhaustions on Incomplete Uniquely Geodesic Manifolds of Negative Curvature"
+    authors:
+      - "Shubham Milind Phal"
+      - "Gemini (Google DeepMind)"
+    type: "original-proof"
+    location: "paper/mathoverflow_277510.tex"
+    relationship: "other"
+    note: "Negative resolution of MathOverflow 277510 on smooth simply connected incomplete uniquely geodesic manifolds X_Omega of sectional curvature -coth^2 r <= K <= -1 < 0 (all n >= 3) and on locally compact CAT(0) cones C_0*(Omega), compact convex exhaustion failure and finite-time gradient-flow escape, directional-cosine criterion, rad(Omega) <= pi/2 equivalence, Jung critical diameter staircase and n = 2 theorem, general CAT(0) completion criterion, and positive H^n open convex theorem, formalized in Lean 4 with companion AMS paper (paper/mathoverflow_277510.tex, paper/mathoverflow_277510.pdf)."
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+  - title: "Existence of barycenter"
+    authors:
+      - "seub"
+    id: "https://mathoverflow.net/questions/277510"
+    type: "other"
+    location: "MathOverflow question 277510, https://mathoverflow.net/questions/277510 (July 29, 2017)"
+    relationship: "background"
+    note: "Asks whether compactly or finitely supported probability measures on an incomplete, simply connected, uniquely geodesic Riemannian manifold of strictly negative sectional curvature (or on a locally compact CAT(0) metric space) always admit a Frechet-Karcher barycenter, and raises the related compact geodesically convex exhaustion problem."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Warped products of Hadamard spaces"
+    authors:
+      - "S. B. Alexander"
+      - "R. L. Bishop"
+    id: "https://doi.org/10.1007/s002290050078"
+    type: "paper"
+    location: "Manuscripta Math. 96 (1998), no. 4, 487-505"
+    relationship: "background"
+    note: "Background reference on CAT(kappa) warped-product geometry."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Manifolds of negative curvature"
+    authors:
+      - "R. L. Bishop"
+      - "B. O'Neill"
+    id: "https://doi.org/10.1090/S0002-9947-1969-0251664-4"
+    type: "paper"
+    location: "Trans. Amer. Math. Soc. 145 (1969), 1-49"
+    relationship: "background"
+    note: "Background reference for the Levi-Civita connection and sectional curvature of Riemannian warped products."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Probability measures on metric spaces of nonpositive curvature"
+    authors:
+      - "K.-T. Sturm"
+    id: "https://doi.org/10.1090/conm/338/06080"
+    type: "paper"
+    location: "Contemp. Math., vol. 338, Amer. Math. Soc., Providence, RI, 2003, pp. 357-390"
+    relationship: "background"
+    note: "Background reference for barycenters and variance inequalities on CAT(0) spaces."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+status:
+  scope: >-
+    Complete proofs of all 11 exported theorems in namespace
+    Mathoverflow277510 covering general CAT(0) barycenter theory and the
+    Cauchy-completion criterion, metric structures on C_0*(Omega), X_Omega, and
+    H^n, the universe-polymorphic locally compact CAT(0) disproof, full
+    Riemannian Levi-Civita, sectional curvature, arc-length, C^2 geodesic, and
+    global CAT(-1) structure on X_Omega, the n >= 3 Riemannian barycenter,
+    compact convex exhaustion, and finite-time gradient-flow disproof, the
+    curvature-independent directional-cosine criterion, the six-way
+    rad(Omega) <= pi/2 equivalence, the Jung critical diameter D_*(m), n = 2
+    positive theorem, and infinite support-size staircase, and the positive
+    Beltrami-Klein theorem for nonempty open geodesically convex subsets of
+    H^n.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Google DeepMind multi-agent proving harness"
+      tool_setup: >-
+        Gemini multi-agent system performing proof construction, Lean 4
+        formalization against Mathlib, kernel and axiom verification,
+        comparator checking, and AMS paper preparation.
+      scope: >-
+        Hyperbolic warped-cone and punctured Euclidean-cone disproofs,
+        Sturm-Wronskian spherical-cosine comparison and convex-cone separation,
+        circumradius and Jung critical-diameter staircase classification,
+        Beltrami-Klein H^n positive theorem, Lean 4 formalization in
+        Mathoverflow277510.lean, and companion exposition
+        paper/mathoverflow_277510.tex.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Shubham Milind Phal"
+  notes: >-
+    Verified statement fidelity against MathOverflow question 277510 (seub,
+    July 29, 2017), checked zero-sorry and standard-axiom-only compilation
+    under mathlibStandardSet linters, verified Challenge.lean against
+    Solution.lean with comparator across all 11 exported theorems,
+    independently checked the warped-cone curvature formulas, cosine bounds,
+    Jung critical-diameter table, and gradient-flow escape estimates, and
+    verified alignment with paper/mathoverflow_277510.tex.
+
+dependencies:
+  lean: "leanprover/lean4:v4.35.0-rc2"
+  mathlib: "v4.35.0-rc2"
+
+entrypoints:
+  - path: "Mathoverflow277510.lean"
+    description: >-
+      Self-contained formalization of the Riemannian and locally compact CAT(0)
+      disproofs of MathOverflow 277510, general CAT(0) barycenter theory,
+      directional-cosine and circumradius classifications, Jung critical
+      diameter staircase, and open convex H^n barycenter theorem.
+  - path: "Challenge.lean"
+    description: >-
+      Challenge interface containing all 37 public definitions, structures, and
+      abbreviations, all 3 metric-space instances, and all 11 exported theorem
+      statements for comparator verification.
+  - path: "Solution.lean"
+    description: >-
+      Solution module importing Mathoverflow277510 for kernel-level
+      verification against Challenge.lean via comparator.
+
+alignment:
+  definitions: "matched"
+  statements:
+    - source: "Theorem 1.6(i) and Section 2 (paper/mathoverflow_277510.tex)"
+      lean: "Mathoverflow277510.cat0_barycenter_theory"
+      module: "Mathoverflow277510"
+      status: "proved"
+      note: "Unique geodesicity, Cauchy-completion CAT(0) inheritance, discrete and Borel variance inequality and barycenter existence on complete convex sets, 1- and 2-point barycenters, compact-exhaustion measure barycenters, and completion-membership criterion."
+    - source: "Proposition 4.1 (paper/mathoverflow_277510.tex)"
+      lean: "Mathoverflow277510.eucCone_metric_axioms"
+      module: "Mathoverflow277510"
+      status: "proved"
+      note: "Symmetry, triangle inequality, and definiteness of the punctured Euclidean cone distance d_0 on C_0*(Omega)."
+    - source: "Section 4 (paper/mathoverflow_277510.tex)"
+      lean: "Mathoverflow277510.mathoverflow_277510_cat0_disproof"
+      module: "Mathoverflow277510"
+      status: "proved"
+      note: "Universe-polymorphic negative resolution of MathOverflow 277510 for locally compact CAT(0) metric spaces via a 3-point uniform configuration on a punctured Euclidean cone."
+    - source: "Section 5.1 (paper/mathoverflow_277510.tex)"
+      lean: "Mathoverflow277510.hypCone_metric_axioms"
+      module: "Mathoverflow277510"
+      status: "proved"
+      note: "Symmetry, triangle inequality, and definiteness of the hyperbolic warped-cone distance d_g on X_Omega."
+    - source: "Section 7 (paper/mathoverflow_277510.tex)"
+      lean: "Mathoverflow277510.hyperboloid_metric_axioms"
+      module: "Mathoverflow277510"
+      status: "proved"
+      note: "Symmetry, triangle inequality, and definiteness of the Minkowski hyperboloid distance d_H on H^n."
+    - source: "Theorem 1.1 and Sections 5.1-5.2 (paper/mathoverflow_277510.tex)"
+      lean: "Mathoverflow277510.warped_cone_riemannian_and_cat_structure"
+      module: "Mathoverflow277510"
+      status: "proved"
+      note: "Homeomorphism with (0, infinity) x Omega, local compactness, contractibility, simple connectedness, incompleteness, global CAT(-1) and CAT(0) comparison, unique geodesicity, intrinsic C^1 arc-length equality, global C^2 Levi-Civita geodesic uniqueness, connection axioms, and sectional curvature formula with sharp bounds -coth^2 r <= K <= -1 < 0."
+    - source: "Theorem 1.2 and Proposition 5.3 (paper/mathoverflow_277510.tex)"
+      lean: "Mathoverflow277510.riemannian_barycenter_and_exhaustion_disproof"
+      module: "Mathoverflow277510"
+      status: "proved"
+      note: "Regular-simplex counterexamples on X_Omega for all n = k + 1 >= 3 and 3 <= m <= n with D_*(m) < s < D < pi: strict quadratic lower bound, discrete and compactly supported Borel barycenter nonexistence, failure of compact convex enclosure and exhaustion, nonvanishing differential, and finite-time negative gradient-flow escape."
+    - source: "Theorem 1.3, Proposition 4.1, and Lemma 5.1 (paper/mathoverflow_277510.tex)"
+      lean: "Mathoverflow277510.euclidean_cone_and_cosine_criterion"
+      module: "Mathoverflow277510"
+      status: "proved"
+      note: "Topology, incompleteness, and global CAT(0) structure of C_0*(Omega) together with the curvature-independent directional-cosine criterion matching finite barycenter existence on X_Omega and C_0*(Omega)."
+    - source: "Theorem 1.4, Proposition 4.2(ii), and Proposition 5.2 (paper/mathoverflow_277510.tex)"
+      lean: "Mathoverflow277510.circumradius_barycenter_exhaustion_iff"
+      module: "Mathoverflow277510"
+      status: "proved"
+      note: "Six-way equivalence between rad(Omega) <= pi/2, compact geodesically convex exhaustion of X_Omega and C_0*(Omega), compact convex enclosure on X_Omega, and universal finite-barycenter existence on X_Omega and C_0*(Omega), with explicit finite-support failure when rad(Omega) > pi/2."
+    - source: "Theorem 1.5 and Lemma 3.2 (paper/mathoverflow_277510.tex)"
+      lean: "Mathoverflow277510.jung_critical_diameter_and_support_staircase"
+      module: "Mathoverflow277510"
+      status: "proved"
+      note: "Monotonicity and limit of D_*(m) = pi*sqrt(m/(2*(m-1))), subcritical diameter regime diam(Omega) <= D_*(k+1), unconditional dimension-2 constant-curvature K = -1 theorem, and infinite support-size staircase separating l <= m - 1 from m."
+    - source: "Theorem 1.6(ii) and Section 7 (paper/mathoverflow_277510.tex)"
+      lean: "Mathoverflow277510.hyperbolic_convex_open_barycenter"
+      module: "Mathoverflow277510"
+      status: "proved"
+      note: "Existence of incomplete open convex domains in H^n (n >= 1) and universal global CAT(-1)/CAT(0) structure, unique geodesicity, compact geodesically convex exhaustion, and unique finite and compactly supported Borel barycenters on every nonempty open geodesically convex subset U of H^n."

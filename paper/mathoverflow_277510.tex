@@ -1,0 +1,824 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\leandecl}[1]{\texttt{#1}}
+
+\title[Barycenters on Negatively Curved Manifolds and Warped Cones]{Barycenters and Compact Convex Exhaustions on Incomplete Uniquely Geodesic Manifolds of Negative Curvature}
+
+\author{Shubham Milind Phal}
+\author{Gemini (Google DeepMind)}
+
+\subjclass[2020]{Primary 53C20, 53C22; Secondary 49Q20, 51F99, 52A40}
+\keywords{Frechet mean, Karcher barycenter, Riemannian center of mass, incomplete Riemannian manifold, negative sectional curvature, warped product, Euclidean cone, $\mathrm{CAT}(0)$ space, $\mathrm{CAT}(-1)$ space, compact convex exhaustion, Jung theorem, Helly theorem, Riemannian gradient flow}
+
+\begin{document}
+
+\begin{abstract}
+We answer in the negative both questions on the existence of Frechet--Karcher barycenters and on the existence of compact geodesically convex exhaustions for possibly incomplete, simply connected, uniquely geodesic Riemannian manifolds without boundary of strictly negative sectional curvature, as well as for locally compact uniquely geodesic $\mathrm{CAT}(0)$ metric spaces. For every manifold dimension $n = k + 1 \ge 3$ and every nonempty open convex domain $\Omega \subset \mathbb{R}^k$ of Euclidean diameter strictly less than $\pi$, the open warped product $X_\Omega = (0, \infty) \times \Omega$ equipped with the real-analytic metric $g = dr^2 + \sinh^2(r)\,|dv|^2$ is smooth, boundaryless, contractible, simply connected, incomplete, and globally uniquely geodesic with closed-form intrinsic distance $d_g((r_1, v_1), (r_2, v_2)) = \mathrm{arcosh}(\cosh r_1 \cosh r_2 - \sinh r_1 \sinh r_2 \cos|v_1 - v_2|)$, satisfies both global $\mathrm{CAT}(-1)$ and global $\mathrm{CAT}(0)$ triangle comparison, and has strictly negative sectional curvature $-\coth^2 r \le K \le -1 < 0$ on every tangent $2$-plane. When $\Omega$ contains a regular $(n-1)$-simplex of edge length $s \in (\pi\sqrt{n/(2(n-1))}, \pi)$ (or an equilateral triangle of edge length $s \in ((\sqrt{3}/2)\pi, \pi)$ in any dimension $n \ge 3$), the uniform probability measure supported on its vertices at any constant radius $r_0 > 0$ has no barycenter, no Riemannian critical point, and no enclosing compact geodesically convex set; moreover, $X_\Omega$ admits no compact geodesically convex exhaustion, and every negative Riemannian gradient-flow trajectory escapes to the singular frontier $r \to 0^+$ in strictly finite time. The punctured Euclidean cone $C_0^*(\Omega)$ gives the analogous locally compact uniquely geodesic $\mathrm{CAT}(0)$ counterexample, and for every finitely supported measure $\sum_{i=1}^m w_i \delta_{(r_i, u_i)}$ with $w_i > 0$ and $\sum_{i=1}^m w_i = 1$ the existence of a barycenter is governed on both $X_\Omega$ and $C_0^*(\Omega)$ by the curvature-independent condition $\max_{v \in \mathrm{conv}\{u_1, \dots, u_m\}} \sum_{i=1}^m w_i r_i \cos|v - u_i| > 0$. Across all admissible open convex links $\Omega \subset \mathbb{R}^k$ ($n = k + 1 \ge 2$), we prove that universal finite-barycenter existence, compact geodesically convex enclosure of compact sets, and compact geodesically convex exhaustion are each equivalent to the sharp Euclidean circumradius inequality $\mathrm{rad}(\Omega) \le \pi/2$. Jung's inequality determines the exact critical link diameter $D_*(n) = \pi\sqrt{n/(2(n-1))}$ (yielding an unconditional positive answer on all $2$-dimensional cones $X_\Omega$) and an infinite support-size staircase across all $3 \le m \le n$. We complement these results with the general $\mathrm{CAT}(0)$ variance inequality, complete convex existence theorem, metric-completion criterion, and a positive Beltrami--Klein theorem for all nonempty open geodesically convex subsets of constant-curvature hyperbolic space $\mathbb{H}^n$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Statement of Main Results}
+
+\subsection{The problem and geometric background}
+
+Let $(X, d)$ be a metric space and let $\mu$ be a Borel probability measure on $X$ with finite second moment, meaning that $\int_X d(x_0, y)^2\,d\mu(y) < \infty$ for some (and hence every) $x_0 \in X$. The Frechet energy (or half-variance functional) associated with $\mu$ is
+\begin{equation}
+f_\mu(x) = \frac{1}{2} \int_X d(x, y)^2\,d\mu(y), \qquad x \in X, \tag{1.1}
+\end{equation}
+and any global minimizer of $f_\mu$ on $X$ is called a Frechet--Karcher barycenter (or Riemannian center of mass) of $\mu$. When $\mu = \sum_{i=1}^m w_i \delta_{p_i}$ is finitely supported with probability weights $w_i \ge 0$, $\sum_{i=1}^m w_i = 1$, and points $p_1, \dots, p_m \in X$, the functional (1.1) reduces to
+\begin{equation}
+f_{p, w}(x) = \frac{1}{2} \sum_{i=1}^m w_i\,d(x, p_i)^2, \qquad x \in X. \tag{1.2}
+\end{equation}
+On any complete, simply connected Riemannian manifold of nonpositive sectional curvature (a Cartan--Hadamard manifold) and, more generally, on any complete $\mathrm{CAT}(0)$ metric space (a Hadamard space), the classical theory of Cartan, Karcher \cite{Karcher1977}, Kendall \cite{Kendall1990}, Jost \cite{Jost1997}, Bridson and Haefliger \cite{BridsonHaefliger1999}, Sturm \cite{Sturm2003}, Afsari \cite{Afsari2011}, and Bacak \cite{Bacak2014} guarantees that $f_\mu$ is continuous, $1$-strongly geodesically convex along every constant-speed minimizing geodesic, and coercive, so every Borel probability measure $\mu$ of finite second moment admits a unique barycenter $\bar{x} \in X$ satisfying the variance inequality
+\begin{equation}
+f_\mu(\bar{x}) + \frac{1}{2}\,d(x, \bar{x})^2 \le f_\mu(x) \qquad \text{for all } x \in X. \tag{1.3}
+\end{equation}
+
+When metric completeness is dropped, a naive obstruction is loss of geodesic connectedness: on the punctured Euclidean plane $\mathbb{R}^2 \setminus \{0\}$, antipodal points have no minimizing geodesic in the space and the uniform two-point measure $\frac{1}{2}(\delta_{(-1, 0)} + \delta_{(1, 0)})$ has no minimizer. If, however, one restores global unique geodesicity by requiring every pair of points of $X$ to be joined by a unique minimizing geodesic (for example, by passing to an open geodesically convex subset of $\mathbb{R}^n$ or $\mathbb{H}^n$, or to the Teichmuller space of a closed hyperbolic surface equipped with the incomplete, negatively curved Weil--Petersson metric \cite{Wolpert1987,Yamada2014}), then every finite configuration of $1$ or $2$ points lies on a single minimizing geodesic segment inside $X$, and natural examples admit exhaustions by compact geodesically convex sets forcing barycenters of all compactly supported probability measures to stay inside $X$.
+
+Motivated by these phenomena, in July 2017 seub \cite{seub2017} posed the following problem: let $X$ be a simply connected Riemannian manifold (without boundary, not assumed complete) of strictly negative sectional curvature which is uniquely geodesic, in the sense (clarified with Benoit Kloeckner in the comments to \cite{seub2017}) that every pair of points of $X$ is joined by a unique minimizing geodesic, and let $\mu$ be a compactly supported Borel probability measure on $X$ (even finitely supported, $\mu = \sum_{i=1}^m w_i \delta_{p_i}$); does $f_\mu$ always attain a global minimum on $X$. In the ensuing discussion on \cite{seub2017}, Misha noted that familiar incomplete examples such as Weil--Petersson Teichmuller space (by Wolpert's geodesic-length convexity theorem \cite{Wolpert1987}; see also Yamada \cite{Yamada2014}) and suitable open subcomplexes of Bruhat--Tits buildings admit exhaustions by compact geodesically convex sets, prompting the companion question formulated by seub \cite{seub2017} of whether every simply connected, uniquely geodesic Riemannian manifold of strictly negative sectional curvature can be exhausted by compact geodesically convex subsets. In parallel, M. Dus and seub \cite{seub2017} noted that completeness of the negative Riemannian gradient flow of $f_\mu$ or forward invariance of an enclosing compact geodesically convex set would guarantee existence, while seub \cite{seub2017} also asked the metric-space analogue for locally compact uniquely geodesic $\mathrm{CAT}(0)$ spaces.
+
+In this paper we give a complete negative resolution of all of these questions in every dimension $n \ge 3$ (already for uniform three-point measures $\frac{1}{3}(\delta_{p_1} + \delta_{p_2} + \delta_{p_3})$), together with a complete geometric classification of barycenter existence and compact convex exhaustion across the entire warped-cone and Euclidean-cone families, an exact Jung critical link diameter and infinite support-size staircase (including an unconditional positive theorem in dimension $n = 2$), a precise metric-completion criterion on arbitrary $\mathrm{CAT}(0)$ spaces, and a positive constant-curvature counterpart for all open geodesically convex domains in $\mathbb{H}^n$.
+
+The key geometric mechanism is the strict gap in Euclidean dimension $k = n - 1 \ge 2$ between the half-diameter and the circumradius (Chebyshev radius) of a convex body. For a nonempty bounded set $\Omega \subset \mathbb{R}^k$, write
+\begin{equation}
+\mathrm{diam}(\Omega) = \sup_{u, v \in \Omega} |u - v|, \qquad
+\mathrm{rad}(\Omega) = \inf\bigl\{R \ge 0 : \text{there exists } c \in \mathbb{R}^k \text{ with } \Omega \subseteq \overline{B}(c, R)\bigr\}. \tag{1.4}
+\end{equation}
+When $k = 1$, every bounded open interval $\Omega = (a, b) \subset \mathbb{R}$ satisfies $\mathrm{rad}(\Omega) = \frac{1}{2}\,\mathrm{diam}(\Omega)$, so $\mathrm{diam}(\Omega) < \pi$ forces $\mathrm{rad}(\Omega) < \pi/2$. In contrast, for every $k \ge 2$, Jung's theorem \cite{Jung1901} gives the sharp upper bound $\mathrm{rad}(\Omega) \le \sqrt{k/(2(k+1))}\,\mathrm{diam}(\Omega)$, attained by the open regular $k$-simplex of edge length $D$. Whenever
+\begin{equation}
+\pi \sqrt{\frac{k + 1}{2k}} < D < \pi, \tag{1.5}
+\end{equation}
+such an open convex domain $\Omega \subset \mathbb{R}^k$ simultaneously satisfies
+\begin{equation}
+\mathrm{diam}(\Omega) = D < \pi < 2\,\mathrm{rad}(\Omega). \tag{1.6}
+\end{equation}
+The strict upper bound $\mathrm{diam}(\Omega) < \pi$ prevents any minimizing geodesic in the hyperbolic warped cone $X_\Omega = ((0, \infty) \times \Omega,\,dr^2 + \sinh^2(r)\,|dv|^2)$ (in the sense of Bishop and O'Neill \cite{BishopONeill1969}, Berestovskii \cite{Berestovskii1986}, and Alexander and Bishop \cite{AlexanderBishop1998}) or in the punctured Euclidean cone $C_0^*(\Omega) = ((0, \infty) \times \Omega,\,dr^2 + r^2\,|dv|^2)$ from passing through the missing apex $r = 0$, so both $X_\Omega$ and $C_0^*(\Omega)$ are globally uniquely geodesic, contractible, and satisfy global $\mathrm{CAT}(-1)$ and $\mathrm{CAT}(0)$ comparison respectively; moreover, because $\Omega$ is flat and the warping function is $\sinh r$, $X_\Omega$ is a smooth real-analytic manifold without boundary whose sectional curvature satisfies $-\coth^2 r \le K \le -1 < 0$ everywhere. On the other hand, the strict lower bound $\mathrm{rad}(\Omega) > \pi/2$ allows finite configurations in $\Omega$ that lie in no closed ball of radius $\pi/2$: their barycenter in the metric completion $\overline{X}_\Omega$ collapses onto the unique cone apex $o$ at $r = 0$, so $f_\mu$ has no minimizer and no critical point in $X_\Omega$, its negative gradient flow reaches $r = 0$ in strictly finite time, and the closed geodesically convex hull in $X_\Omega$ is noncompact because repeated iterated midpoints march arbitrarily close to $r = 0$ even though no single geodesic segment hits $r = 0$.
+
+It is instructive to compare this mechanism with two strands of the existing literature. First, Yokota \cite{Yokota2016} studies barycenters on complete $\mathrm{CAT}(1)$ spaces of small radius by passing to the complete Euclidean cone and using the apex dichotomy; related convexities of metric cones appear in Ohta \cite{Ohta2007}. Second, in geometric statistics on stratified spaces, Lammers, Tran Van, and Huckemann \cite{LammersTranVanHuckemann2026} characterize when the Frechet mean in a complete Euclidean cone $C_0(\Sigma)$ over a compact link sticks to the apex in order to classify sticky central limit theorems; in the typical stratified models (spiders, open books, and kale spaces), the link contains pairs at distance $\ge \pi$, so deleting the apex immediately destroys geodesic connectedness. By contrast, in the regime (1.6) the punctured cone $C_0^*(\Omega)$ over the open flat domain $\Omega$ remains globally uniquely geodesic while its Frechet mean vanishes into the missing apex, and replacing $r^2$ by $\sinh^2 r$ upgrades the metric cone to a smooth real-analytic Riemannian manifold $X_\Omega$ without boundary of sectional curvature $K \le -1 < 0$ on which the exact same directional-cosine threshold continues to govern barycenter existence, independent of the negative curvature.
+
+\subsection{Precise definitions and main theorems}
+
+Throughout, we say that a metric space $(X, d)$ is uniquely geodesic if for every $x, y \in X$ there exists a constant-speed minimizing geodesic $\gamma : [0, 1] \to X$ with $\gamma(0) = x$, $\gamma(1) = y$, and $d(\gamma(s), \gamma(t)) = |s - t|\,d(x, y)$ for all $s, t \in [0, 1]$, and any two such curves coincide on $[0, 1]$. We say that $(X, d)$ satisfies global $\mathrm{CAT}(0)$ comparison if for every $x, y \in X$ there exists such a constant-speed geodesic $\gamma$ whose midpoint satisfies the Bruhat--Tits inequality
+\begin{equation}
+d\bigl(z, \gamma(\tfrac{1}{2})\bigr)^2 \le \frac{d(z, x)^2 + d(z, y)^2}{2} - \frac{d(x, y)^2}{4} \qquad \text{for all } z \in X, \tag{1.7}
+\end{equation}
+and that $(X, d)$ satisfies global $\mathrm{CAT}(-1)$ comparison if the midpoint satisfies the hyperbolic cosine comparison inequality
+\begin{equation}
+2 \cosh\left(\frac{d(x, y)}{2}\right) \cosh d\bigl(z, \gamma(\tfrac{1}{2})\bigr) \le \cosh d(z, x) + \cosh d(z, y) \qquad \text{for all } z \in X. \tag{1.8}
+\end{equation}
+A subset $K \subseteq X$ is geodesically convex if $\gamma(t) \in K$ for every $x, y \in K$, every constant-speed minimizing geodesic $\gamma$ from $x$ to $y$, and every $t \in [0, 1]$. We say that $X$ admits a compact geodesically convex exhaustion if there exists a sequence $(K_j)_{j \ge 0}$ of compact geodesically convex subsets of $X$ with $K_j \subseteq \mathrm{int}(K_{j+1})$ for all $j \ge 0$ and $\bigcup_{j=0}^\infty K_j = X$.
+
+For $k \ge 0$, call a subset $\Omega \subset \mathbb{R}^k$ an admissible link if $\Omega$ is nonempty, open, Euclidean-convex, and satisfies $|u - v| < \pi$ for all $u, v \in \Omega$. (In particular, $\mathrm{diam}(\Omega) \le \pi$, and we allow $\mathrm{diam}(\Omega) = \pi$ when $k = 1$, as in $\Omega = (0, \pi)$.) For an admissible link $\Omega \subset \mathbb{R}^k$, set $X_\Omega = (0, \infty) \times \Omega$ (of dimension $n = k + 1$) with the real-analytic warped-product Riemannian metric
+\begin{equation}
+g_{(r, v)}\bigl((u_r, u'), (w_r, w')\bigr) = u_r w_r + \sinh^2(r)\,\langle u', w' \rangle \tag{1.9}
+\end{equation}
+and closed-form distance
+\begin{equation}
+d_g\bigl((r_1, v_1), (r_2, v_2)\bigr) = \mathrm{arcosh}\bigl(\cosh r_1 \cosh r_2 - \sinh r_1 \sinh r_2 \cos|v_1 - v_2|\bigr), \tag{1.10}
+\end{equation}
+and set $C_0^*(\Omega) = (0, \infty) \times \Omega$ with the closed-form punctured Euclidean cone distance
+\begin{equation}
+d_0\bigl((r_1, v_1), (r_2, v_2)\bigr) = \sqrt{r_1^2 + r_2^2 - 2 r_1 r_2 \cos|v_1 - v_2|}. \tag{1.11}
+\end{equation}
+We follow the curvature sign convention $R(X, Y)Z = \nabla_X \nabla_Y Z - \nabla_Y \nabla_X Z - \nabla_{[X, Y]} Z$, under which the sectional curvature of a nondegenerate tangent $2$-plane spanned by $u, w \in T_z X_\Omega$ is
+\begin{equation}
+K_z(u, w) = \frac{g_z(R(u, w)w, u)}{g_z(u, u)\,g_z(w, w) - g_z(u, w)^2}, \tag{1.12}
+\end{equation}
+equal to $-1$ on constant-curvature hyperbolic space $\mathbb{H}^n$. For every integer $m \ge 2$, define the Jung critical link diameter
+\begin{equation}
+D_*(m) = \pi \sqrt{\frac{m}{2(m - 1)}}. \tag{1.13}
+\end{equation}
+
+\begin{theorem}[Riemannian structure, sectional curvature, and global $\mathrm{CAT}(-1)$ geometry of $X_\Omega$]
+Let $k \ge 0$ and let $\Omega \subset \mathbb{R}^k$ be an admissible link. Then:
+(i) $(X_\Omega, d_g)$ is a metric space homeomorphic to the open convex domain $(0, \infty) \times \Omega \subset \mathbb{R} \times \mathbb{R}^k$; in particular, $X_\Omega$ is a connected, locally compact, contractible, simply connected, real-analytic $(k+1)$-manifold without boundary, and $(X_\Omega, d_g)$ is metrically incomplete (the radial sequence $(1/(j+1), v_0)$ is Cauchy with no limit in $X_\Omega$).
+(ii) $(X_\Omega, d_g)$ satisfies both global $\mathrm{CAT}(-1)$ comparison (1.8) and global $\mathrm{CAT}(0)$ comparison (1.7), and is globally uniquely geodesic.
+(iii) For every $z_1, z_2 \in X_\Omega$, $d_g(z_1, z_2)$ equals the exact intrinsic $C^1$ Riemannian arc-length distance $\inf_\gamma \int_0^1 \|\gamma'(t)\|_{g_{\gamma(t)}}\,dt$ over all $C^1$ curves $\gamma : [0, 1] \to X_\Omega$ joining $z_1$ to $z_2$, and there exists a unique $C^2$ Levi-Civita geodesic $\gamma : [0, 1] \to X_\Omega$ solving $\nabla_{\gamma'} \gamma' = 0$ with $\gamma(0) = z_1$ and $\gamma(1) = z_2$; this geodesic has constant speed $\|\gamma'(t)\|_{g_{\gamma(t)}} = d_g(z_1, z_2)$ and achieves the arc-length infimum.
+(iv) At every $z = (r, v) \in X_\Omega$ and for every linearly independent pair $u = (u_r, u')$, $w = (w_r, w') \in \mathbb{R} \times \mathbb{R}^k$ with squared $g_z$-area $A_g(u, w) = g_z(u, u)g_z(w, w) - g_z(u, w)^2 > 0$, the sectional curvature of $(X_\Omega, g)$ is given by
+\begin{equation}
+K_z(u, w) = -1 - \frac{\sinh^2(r)\,\bigl(|u'|^2 |w'|^2 - \langle u', w' \rangle^2\bigr)}{A_g(u, w)} = -\coth^2 r + \frac{|u_r w' - w_r u'|^2}{A_g(u, w)}, \tag{1.14}
+\end{equation}
+and satisfies the sharp two-sided bounds
+\begin{equation}
+-\coth^2 r \le K_z(u, w) \le -1 < 0, \tag{1.15}
+\end{equation}
+with $K_z(u, w) = -1$ attained on every radial $2$-plane (for $k \ge 1$) and identically on all $2$-planes when $k = 1$, and $K_z(u, w) = -\coth^2 r$ attained on every horizontal $2$-plane (for $k \ge 2$).
+\end{theorem}
+
+\begin{theorem}[Negative resolution for negatively curved manifolds, compact convex exhaustions, and gradient flows]
+Let $k \ge 2$ (so $n = k + 1 \ge 3$), let $3 \le m \le k + 1$, let $D_*(m) < s < D < \pi$, and let $r_0 > 0$. Set
+\begin{equation}
+R = s \sqrt{\frac{m - 1}{2m}} > \frac{\pi}{2}, \qquad
+c_0 = -\bigl(\cos(s/2)\bigr)^{m - 1} \cos R > 0. \tag{1.16}
+\end{equation}
+Then there exist an admissible open convex link $\Omega \subset \mathbb{R}^k$ of exact diameter $\mathrm{diam}(\Omega) = D$ (and $|x - y| < D$ for all $x, y \in \Omega$) and a regular $(m-1)$-simplex $u_1, \dots, u_m \in \Omega$ of pairwise edge length $|u_i - u_j| = s$ ($i \ne j$) and circumradius $R$ centered at $0 \in \Omega$ such that the points $p_i = (r_0, u_i) \in X_\Omega$ and the uniform probability measure $\mu = \frac{1}{m} \sum_{i=1}^m \delta_{p_i}$ satisfy:
+(i) For every $z = (r, v) \in X_\Omega$, the Frechet energy obeys the strict quadratic lower bound
+\begin{equation}
+f_\mu(r, v) \ge \frac{1}{2}\,r_0^2 + c_0 r_0 r + \frac{1}{2}\,r^2 > \frac{1}{2}\,r_0^2 = \inf_{z \in X_\Omega} f_\mu(z), \tag{1.17}
+\end{equation}
+so $\mu$ admits no barycenter in $X_\Omega$ (neither as a discrete finite barycenter nor as a compactly supported Borel probability measure).
+(ii) The finite subset $\{p_1, \dots, p_m\}$ is contained in no compact geodesically convex subset of $X_\Omega$, and $X_\Omega$ admits no compact geodesically convex exhaustion (nor even any cover by compact geodesically convex sets enclosing $\{p_1, \dots, p_m\}$).
+(iii) The Frechet energy $f_\mu$ is differentiable at every $z = (r, v) \in X_\Omega$ with radial partial derivative $\partial_r f_\mu(r, v) \ge c_0 r_0 + r > 0$, has no critical point anywhere in $X_\Omega$ ($df_\mu(z) \ne 0$ for all $z \in X_\Omega$), and every negative Riemannian gradient-flow trajectory $c : [0, T) \to X_\Omega$ solving $c'(t) = -\mathrm{grad}_g f_\mu(c(t))$ with initial point $c(0) = (r_{\mathrm{init}}, v_{\mathrm{init}}) \in X_\Omega$ breaks down in strictly finite time
+\begin{equation}
+T \le \log\left(1 + \frac{r_{\mathrm{init}}}{c_0 r_0}\right) < \infty. \tag{1.18}
+\end{equation}
+In particular, taking $m = n = k + 1$ yields a uniform $n$-point counterexample for every $D \in (D_*(n), \pi)$, and taking $m = 3$ yields a uniform $3$-point counterexample in every manifold dimension $n \ge 3$ whenever $D \in ((\sqrt{3}/2)\pi, \pi)$.
+\end{theorem}
+
+\begin{theorem}[Punctured Euclidean $\mathrm{CAT}(0)$ cones and curvature-independent directional-cosine criterion]
+Let $k \ge 0$ and let $\Omega \subset \mathbb{R}^k$ be an admissible link. Then $(C_0^*(\Omega), d_0)$ is a locally compact, contractible, simply connected, incomplete, globally uniquely geodesic $\mathrm{CAT}(0)$ metric space. For every $m \ge 1$, points $u_1, \dots, u_m \in \Omega$, radii $r_1, \dots, r_m > 0$, and strictly positive weights $w_1, \dots, w_m > 0$ with $\sum_{i=1}^m w_i = 1$, define the weighted directional-cosine functional
+\begin{equation}
+G(v) = \sum_{i=1}^m w_i r_i \cos|v - u_i|, \qquad v \in \mathbb{R}^k, \tag{1.19}
+\end{equation}
+and let $p_i^H = (r_i, u_i) \in X_\Omega$ and $p_i^E = (r_i, u_i) \in C_0^*(\Omega)$. Then the following three conditions are equivalent:
+(a) $\sum_{i=1}^m w_i \delta_{p_i^H}$ admits a barycenter in the hyperbolic warped cone $(X_\Omega, d_g)$;
+(b) $\sum_{i=1}^m w_i \delta_{p_i^E}$ admits a barycenter in the punctured Euclidean cone $(C_0^*(\Omega), d_0)$;
+(c) there exists $v \in \mathrm{conv}\{u_1, \dots, u_m\}$ such that $G(v) > 0$.
+When (c) holds, the unique barycenter $(r_*, v_*)$ in $C_0^*(\Omega)$ satisfies $v_* \in \mathrm{conv}\{u_1, \dots, u_m\}$ and $r_* = G(v_*) = \max_{v \in \Omega} G(v)$. In particular, the uniform three-point measure $\frac{1}{3}(\delta_{(1, u_1)} + \delta_{(1, u_2)} + \delta_{(1, u_3)})$ on the $3$-dimensional punctured cone $C_0^*(\Omega)$ from Theorem 1.2 ($k = 2$, $m = 3$) refutes finite-barycenter existence on locally compact uniquely geodesic $\mathrm{CAT}(0)$ metric spaces.
+\end{theorem}
+
+\begin{theorem}[Sharp Euclidean circumradius classification]
+Let $k \ge 0$ and let $\Omega \subset \mathbb{R}^k$ be an admissible link. The following six assertions are pairwise equivalent:
+(i) $\mathrm{rad}(\Omega) \le \pi/2$;
+(ii) $(X_\Omega, d_g)$ admits a compact geodesically convex exhaustion;
+(iii) $(C_0^*(\Omega), d_0)$ admits a compact geodesically convex exhaustion;
+(iv) every compact subset $S \subseteq X_\Omega$ is contained in a compact geodesically convex subset $K \subseteq X_\Omega$;
+(v) every finitely supported probability measure on $X_\Omega$ has a unique barycenter in $X_\Omega$;
+(vi) every finitely supported probability measure on $C_0^*(\Omega)$ has a unique barycenter in $C_0^*(\Omega)$.
+Moreover, whenever $\mathrm{rad}(\Omega) > \pi/2$ and $r_0 > 0$, there exist an integer $1 \le m \le k + 1$ (so $3 \le m \le n$), points $u_1, \dots, u_m \in \Omega$, probability weights $w_1, \dots, w_m \ge 0$ with $\sum_{i=1}^m w_i = 1$, and a constant $c_0 > 0$ such that $\sum_{i=1}^m w_i \cos|v - u_i| \le -c_0$ for all $v \in \Omega$, and the measure $\sum_{i=1}^m w_i \delta_{(r_0, u_i)}$ has no barycenter on either $X_\Omega$ or $C_0^*(\Omega)$.
+\end{theorem}
+
+\begin{theorem}[Exact Jung critical diameter, dimension-$2$ theorem, and support-size staircase]
+The critical diameters $D_*(m) = \pi\sqrt{m/(2(m-1))}$ from (1.13) satisfy $D_*(2) = \pi$, $D_*(3) = (\sqrt{3}/2)\pi$, $D_*(m_2) < D_*(m_1)$ for all $2 \le m_1 < m_2$, and $\lim_{m \to \infty} D_*(m) = \pi/\sqrt{2}$. Moreover:
+(i) (Subcritical diameter regime.) For every $k \ge 1$ ($n = k + 1 \ge 2$) and every admissible link $\Omega \subset \mathbb{R}^k$ with $\mathrm{diam}(\Omega) \le D_*(n)$, one has $\mathrm{rad}(\Omega) \le \pi/2$, so both $X_\Omega$ and $C_0^*(\Omega)$ admit compact geodesically convex exhaustions and unique barycenters for all finitely supported probability measures.
+(ii) (Dimension-$2$ positive theorem.) For every admissible link $\Omega \subset \mathbb{R}$ (an open interval of length at most $\pi$), the $2$-dimensional cone $X_\Omega$ has constant sectional curvature $K = -1$, satisfies $\mathrm{rad}(\Omega) \le \pi/2$, admits a compact geodesically convex exhaustion, and has unique barycenters for all finitely supported probability measures.
+(iii) (Infinite support-size staircase.) For every $m \ge 3$, every $k \ge m - 1$ ($n = k + 1 \ge m$), and every $D \in (D_*(m), D_*(m - 1)]$ with $D < \pi$: on every admissible link $\Omega \subset \mathbb{R}^k$ with $\mathrm{diam}(\Omega) \le D$, every probability measure supported on $\ell \le m - 1$ points has a unique barycenter on both $X_\Omega$ and $C_0^*(\Omega)$; yet there exists an admissible link $\Omega \subset \mathbb{R}^k$ with $\mathrm{diam}(\Omega) = D$ carrying a uniform $m$-point measure with no barycenter on either $X_\Omega$ or $C_0^*(\Omega)$.
+\end{theorem}
+
+\begin{theorem}[General $\mathrm{CAT}(0)$ completion criterion and constant-curvature $\mathbb{H}^n$ counterpart]
+(i) Let $(X, d)$ be any metric space satisfying global $\mathrm{CAT}(0)$ comparison (1.7). Then $(X, d)$ is uniquely geodesic; the Cauchy completion $\widehat{X}$ satisfies global $\mathrm{CAT}(0)$ comparison; every Borel probability measure $\mu$ of finite second moment supported on a nonempty complete geodesically convex subset $K \subseteq X$ (and every finitely supported probability measure supported on $K$, as well as every $1$- or $2$-point probability measure on $X$ itself) has a unique barycenter $\bar{x} \in X$, which belongs to $K$ and satisfies (1.3); and for every finitely supported probability measure $\mu = \sum_{i=1}^m w_i \delta_{p_i}$ on $X$, its pushforward $\iota_* \mu$ under the isometric embedding $\iota : X \hookrightarrow \widehat{X}$ has a unique barycenter $\hat{x} \in \widehat{X}$, with $\mu$ admitting a barycenter in $X$ if and only if $\hat{x} \in \iota(X)$.
+(ii) For every $n \ge 0$, let $\mathbb{H}^n = \{(y_0, y') \in \mathbb{R} \times \mathbb{R}^n : y_0 > 0,\,y_0^2 - |y'|^2 = 1\}$ with the hyperbolic distance $d_{\mathbb{H}}((x_0, x'), (y_0, y')) = \mathrm{arcosh}(x_0 y_0 - \langle x', y' \rangle)$. Then every nonempty open geodesically convex subset $U \subseteq \mathbb{H}^n$ (including metrically incomplete ones such as the open ball $\{y \in \mathbb{H}^n : y_0 < 2\}$ for $n \ge 1$) satisfies global $\mathrm{CAT}(-1)$ and $\mathrm{CAT}(0)$ comparison, is uniquely geodesic, admits a compact geodesically convex exhaustion, and possesses a unique barycenter in $U$ for every finitely supported probability measure and every compactly supported Borel probability measure on $U$.
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{Critical Jung link diameter $D_*(n) = \pi\sqrt{n/(2(n-1))}$ across manifold dimensions $n = k + 1$.}
+\label{tab:jung}
+\begin{tabular}{ccccc}
+\toprule
+Manifold dim. $n$ & Link dim. $k$ & Exact $D_*(n)/\pi$ & $D_*(n)$ (radians) & $D_*(n)$ (degrees) \\
+\midrule
+$2$ & $1$ & $1$ & $3.1415926536$ & $180.000000$ \\
+$3$ & $2$ & $\sqrt{3}/2$ & $2.7206990464$ & $155.884573$ \\
+$4$ & $3$ & $\sqrt{2/3}$ & $2.5650996603$ & $146.969385$ \\
+$5$ & $4$ & $\sqrt{5/8}$ & $2.4836470664$ & $142.302495$ \\
+$6$ & $5$ & $\sqrt{3/5}$ & $2.4334672056$ & $139.427400$ \\
+$8$ & $7$ & $2/\sqrt{7}$ & $2.3748208234$ & $136.067210$ \\
+$10$ & $9$ & $\sqrt{5}/3$ & $2.3416049103$ & $134.164079$ \\
+$20$ & $19$ & $\sqrt{10/19}$ & $2.2791508577$ & $130.585725$ \\
+$\infty$ & $\infty$ & $1/\sqrt{2}$ & $2.2214414691$ & $127.279221$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:jung} records the numerical values of the critical link diameter $D_*(n)$ across dimensions. For a concrete three-dimensional illustration ($n = 3$, $k = 2$, $m = 3$), choose $s = 2.9$ and $D = 3.0$, so $D_*(3) \approx 2.72069905 < 2.9 < 3.0 < \pi \approx 3.14159265$, and place equal masses $1/3$ at $p_i = (1, u_i)$ ($i = 1, 2, 3$) on the vertices of an equilateral triangle of side length $2.9$ inside the open equilateral triangle $\Omega \subset \mathbb{R}^2$ of side length $3.0$. The circumradius of $\{u_1, u_2, u_3\}$ is $R = 2.9/\sqrt{3} \approx 1.67431578 > \pi/2 \approx 1.57079633$, with $\cos R \approx -0.10333466$ and explicit uniform decay constant $c_0 = -\cos^2(1.45)\cos R \approx 0.00150051 > 0$ from (1.16) (while the true maximum of $\frac{1}{3}\sum_{i=1}^3 \cos|v - u_i|$ over $\Omega$ is attained at the centroid $v = 0$ and equals $\cos R \approx -0.10333466$). Any negative gradient-flow trajectory starting at $(1, v_{\mathrm{init}}) \in X_\Omega$ breaks down in time $T \le \log(1 + 1/c_0) \approx 6.503447$, and along the symmetry axis $v(t) = 0$ from $c(0) = (1, 0)$ the exact escape time to $r = 0$ is $T_* \approx 2.01167305 < \log(1 + 1/(-\cos R)) \approx 2.36811951$.
+
+\subsection{Organization of the paper}
+
+Section 2 develops the self-contained general $\mathrm{CAT}(-1)$ and $\mathrm{CAT}(0)$ barycenter theory (including the direct convexity deduction of $\mathrm{CAT}(0)$ from $\mathrm{CAT}(-1)$ and the Cauchy-completion criterion), proving Theorem 1.6(i). Section 3 proves the key Sturm--Wronskian spherical-cosine comparison inequality on flat Euclidean domains, the simultaneous cardinality and dimension Jung inequalities, the Radon--Helly finite-witness reduction, the convex-cone separation theorem for $\beta$-scaled directional cosines, and the explicit Helmert regular-simplex link construction with cyclic averaging. Section 4 establishes Theorem 1.3 on punctured Euclidean cones $C_0^*(\Omega)$ (aside from the hyperbolic half of the equivalence, proved in Section 5) and the locally compact $\mathrm{CAT}(0)$ disproof. Section 5 proves Theorem 1.1 on the hyperbolic warped cone $X_\Omega$, including global $\mathrm{CAT}(-1)$ comparison, the Levi-Civita connection and exact sectional curvature formula (1.14), the regularized arc-length lower bound and global $C^2$ geodesic uniqueness, radial $1$-strong convexity, the hyperbolic directional-cosine criterion and hyperbolic half-space exhaustion, and the finite-time gradient-flow escape bound (1.18). Section 6 combines these ingredients to prove Theorems 1.2, 1.4, and 1.5, and Section 7 establishes the Beltrami--Klein positive counterpart in $\mathbb{H}^n$ (Theorem 1.6(ii)) and discusses open directions, while Section 8 summarizes the accompanying Lean 4 and Mathlib formalization.
+
+\section{\texorpdfstring{General $\mathrm{CAT}(-1)$ and $\mathrm{CAT}(0)$ Barycenter Theory}{General CAT(-1) and CAT(0) Barycenter Theory}}
+
+We begin by deriving the pointwise implication from the hyperbolic midpoint comparison inequality (1.8) to the Euclidean midpoint comparison inequality (1.7), without appealing to Toponogov's theorem or model-triangle constructions.
+
+\begin{lemma}[Convexity of $\cosh(\sqrt{u})$ and hyperbolic-to-Euclidean midpoint comparison]
+Let $a, b, L, m \ge 0$ satisfy $|a - b| \le L \le a + b$ and $2\cosh(L/2)\cosh m \le \cosh a + \cosh b$. Then $m^2 \le \frac{1}{2}(a^2 + b^2) - \frac{1}{4}L^2$.
+\end{lemma}
+
+\begin{proof}
+Consider the function $\psi : [0, \infty) \to \mathbb{R}$ defined by $\psi(u) = \cosh(\sqrt{u})$. It is continuous on $[0, \infty)$ and smooth on $(0, \infty)$ with derivative $\psi'(u) = \sinh(\sqrt{u})/(2\sqrt{u})$. For every $w > 0$,
+\[
+\frac{d}{dw}\left(\frac{\sinh w}{2w}\right) = \frac{w\cosh w - \sinh w}{2w^2} \ge 0,
+\]
+because $w\cosh w - \sinh w = \int_0^w z\sinh z\,dz \ge 0$ for all $w \ge 0$. Thus $\psi'$ is nondecreasing on $(0, \infty)$, so for every $S \ge 0$ and every $0 \le d_1 \le d_2 \le S$, the function $t \mapsto \psi(S + t) + \psi(S - t)$ has derivative $\psi'(S + t) - \psi'(S - t) \ge 0$ on $(d_1, d_2)$ and therefore obeys $\psi(S + d_1) + \psi(S - d_1) \le \psi(S + d_2) + \psi(S - d_2)$.
+
+Set $S = \frac{1}{2}(a^2 + b^2)$ and $M = S - \frac{1}{4}L^2 = \frac{1}{2}(a^2 + b^2) - \frac{1}{4}L^2$. Since $0 \le L \le a + b$, we have $4M = 2(a^2 + b^2) - L^2 \ge 2(a^2 + b^2) - (a + b)^2 = (a - b)^2 \ge 0$, so $M \ge 0$. Set $d_1 = \frac{1}{2}|a^2 - b^2| \ge 0$ and $d_2 = L\sqrt{M} \ge 0$. From $|a - b| \le L \le a + b$ we obtain
+\[
+d_2^2 - d_1^2 = L^2 M - \frac{(a^2 - b^2)^2}{4} = \frac{\bigl((a + b)^2 - L^2\bigr)\bigl(L^2 - (a - b)^2\bigr)}{4} \ge 0,
+\]
+so $d_1 \le d_2$, while $S - d_2 = M + \frac{1}{4}L^2 - L\sqrt{M} = (\sqrt{M} - L/2)^2 \ge 0$, so $d_2 \le S$. Since $S \pm d_1$ equal $a^2$ and $b^2$ (in some order) and $S \pm d_2 = (\sqrt{M} \pm L/2)^2$, monotonicity of $t \mapsto \psi(S + t) + \psi(S - t)$ yields
+\begin{equation}
+\begin{aligned}
+\cosh a + \cosh b &= \psi(S + d_1) + \psi(S - d_1) \le \psi(S + d_2) + \psi(S - d_2) \\
+&= \cosh\bigl(\sqrt{M} + L/2\bigr) + \cosh\bigl|\sqrt{M} - L/2\bigr| = 2\cosh(L/2)\cosh(\sqrt{M}).
+\end{aligned} \tag{2.1}
+\end{equation}
+Combining (2.1) with the hypothesis $2\cosh(L/2)\cosh m \le \cosh a + \cosh b$ and dividing by $2\cosh(L/2) > 0$ gives $\cosh m \le \cosh(\sqrt{M})$, hence $0 \le m \le \sqrt{M}$ and $m^2 \le M$.
+\end{proof}
+
+\begin{corollary}
+Every metric space $(X, d)$ satisfying global $\mathrm{CAT}(-1)$ comparison (1.8) satisfies global $\mathrm{CAT}(0)$ comparison (1.7).
+\end{corollary}
+
+\begin{proof}
+Given $x, y \in X$, take a constant-speed geodesic $\gamma : [0, 1] \to X$ satisfying (1.8). For any $z \in X$, set $a = d(z, x)$, $b = d(z, y)$, $L = d(x, y)$, and $m = d(z, \gamma(1/2))$. The triangle inequality gives $|a - b| \le L \le a + b$, so Lemma 2.1 gives (1.7).
+\end{proof}
+
+\begin{lemma}[Unique geodesicity and full segment comparison]
+Let $(X, d)$ satisfy global $\mathrm{CAT}(0)$ comparison (1.7). Then $(X, d)$ is uniquely geodesic, and for every constant-speed geodesic $\gamma : [0, 1] \to X$ from $x$ to $y$, every $z \in X$, and every $t \in [0, 1]$,
+\begin{equation}
+d\bigl(z, \gamma(t)\bigr)^2 \le (1 - t)\,d(z, x)^2 + t\,d(z, y)^2 - t(1 - t)\,d(x, y)^2. \tag{2.2}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We first note midpoint uniqueness: if $\gamma_1, \gamma_2$ are any two constant-speed geodesics from $x$ to $y$ and $\gamma_1$ satisfies (1.7), applying (1.7) with $z = \gamma_2(1/2)$ gives
+\[
+d\bigl(\gamma_2(\tfrac{1}{2}), \gamma_1(\tfrac{1}{2})\bigr)^2 \le \frac{(d(x, y)/2)^2 + (d(x, y)/2)^2}{2} - \frac{d(x, y)^2}{4} = 0,
+\]
+so $\gamma_2(1/2) = \gamma_1(1/2)$. Hence every constant-speed geodesic segment in $X$ satisfies the midpoint inequality (1.7), and so does every affine reparametrization $u \mapsto \gamma((1 - u)s + u t)$ on subintervals $[s, t] \subseteq [0, 1]$. Induction on $r \ge 0$ then shows that (2.2) holds for all dyadic rationals $t = j/2^r$ ($0 \le j \le 2^r$): if $j = 2i$ is even this is the induction hypothesis; if $j = 2i + 1$ is odd, set $t_1 = i/2^r$ and $t_2 = (i+1)/2^r$, apply (1.7) to the subsegment from $\gamma(t_1)$ to $\gamma(t_2)$ (whose midpoint is $\gamma(t)$ and length is $2^{-r} d(x, y)$), and substitute the induction hypothesis for $t_1$ and $t_2$, obtaining
+\[
+d(z, \gamma(t))^2 \le \frac{1}{2}\sum_{\nu=1}^2 \bigl((1 - t_\nu)d(z, x)^2 + t_\nu d(z, y)^2 - t_\nu(1 - t_\nu)d(x, y)^2\bigr) - \frac{d(x, y)^2}{4 \cdot 4^r},
+\]
+which simplifies algebraically to the right-hand side of (2.2) because $\frac{1}{2}(t_1(1 - t_1) + t_2(1 - t_2)) + \frac{1}{4}(t_2 - t_1)^2 = t(1 - t)$. Since $\gamma$ is $d(x, y)$-Lipschitz on $[0, 1]$, passing to the limit along $t_r = \lfloor 2^r t \rfloor / 2^r \to t$ extends (2.2) to all $t \in [0, 1]$. Finally, if $\gamma_1, \gamma_2$ are any two constant-speed geodesics from $x$ to $y$, applying (2.2) to $\gamma_1$ with $z = \gamma_2(t)$ gives $d(\gamma_2(t), \gamma_1(t))^2 \le (1 - t) t^2 d(x, y)^2 + t(1 - t)^2 d(x, y)^2 - t(1 - t)d(x, y)^2 = 0$, so $\gamma_1(t) = \gamma_2(t)$ for all $t \in [0, 1]$.
+\end{proof}
+
+We also record the convexity of the distance function itself: for any $z \in X$ and constant-speed geodesic $\gamma : [0, 1] \to X$ from $x$ to $y$, the right-hand side of (2.2) equals $((1 - t)d(z, x) + t\,d(z, y))^2 - t(1 - t)(d(x, y)^2 - (d(z, x) - d(z, y))^2) \le ((1 - t)d(z, x) + t\,d(z, y))^2$ because $|d(z, x) - d(z, y)| \le d(x, y)$, yielding
+\begin{equation}
+d\bigl(z, \gamma(t)\bigr) \le (1 - t)\,d(z, x) + t\,d(z, y) \qquad \text{for all } t \in [0, 1]. \tag{2.3}
+\end{equation}
+
+\begin{proof}[Proof of Theorem 1.6(i)]
+Unique geodesicity was proved in Lemma 2.3. Let $\mu$ be any Borel probability measure on $X$ with $\int_X d(x_0, y)^2\,d\mu(y) < \infty$. For every $x \in X$, $d(x, y)^2 \le 2 d(x, x_0)^2 + 2 d(x_0, y)^2$, so $y \mapsto d(x, y)^2$ lies in $L^1(\mu)$, and $|d(x, y)^2 - d(x', y)^2| \le d(x, x')(d(x, x') + 2 d(x', x_0) + 2 d(x_0, y)) \in L^1(\mu)$ implies continuity of $f_\mu$ by dominated convergence. Integrating (2.2) against $\frac{1}{2}\,d\mu(z)$ yields the $1$-strong geodesic convexity
+\begin{equation}
+f_\mu\bigl(\gamma(t)\bigr) \le (1 - t)\,f_\mu(x) + t\,f_\mu(y) - \frac{1}{2}\,t(1 - t)\,d(x, y)^2 \tag{2.4}
+\end{equation}
+for every constant-speed geodesic $\gamma$ from $x$ to $y$ and every $t \in [0, 1]$ (and likewise for $f_{p, w}$ by summing (2.2) against $\frac{1}{2} w_i$).
+
+Let $K \subseteq X$ be any nonempty complete geodesically convex subset and let $F : X \to \mathbb{R}$ be any continuous, bounded-below function obeying (2.4) (in particular $F = f_\mu$ or $F = f_{p, w}$). Put $I = \inf_{x \in K} F(x) > -\infty$ and select $x_j \in K$ with $F(x_j) \le I + 1/(j + 1)$. For any $i, j \ge 0$, the midpoint $m_{ij}$ of the geodesic from $x_i$ to $x_j$ belongs to $K$, so $I \le F(m_{ij}) \le \frac{1}{2}(F(x_i) + F(x_j)) - \frac{1}{8} d(x_i, x_j)^2$, whence
+\begin{equation}
+d(x_i, x_j)^2 \le 4\bigl((F(x_i) - I) + (F(x_j) - I)\bigr) \le 4\left(\frac{1}{i + 1} + \frac{1}{j + 1}\right) \to 0. \tag{2.5}
+\end{equation}
+Thus $(x_j)$ is Cauchy in $K$, and by completeness converges to a point $\bar{x} \in K$ with $F(\bar{x}) = I$. For any $y \in K$, applying (2.4) along the geodesic from $\bar{x}$ to $y$ gives $F(\bar{x}) \le F(\gamma(t)) \le (1 - t)F(\bar{x}) + t F(y) - \frac{1}{2} t(1 - t) d(\bar{x}, y)^2$; dividing by $t \in (0, 1)$ and letting $t \to 0^+$ yields
+\begin{equation}
+F(\bar{x}) + \frac{1}{2}\,d(y, \bar{x})^2 \le F(y), \tag{2.6}
+\end{equation}
+which also gives uniqueness of the minimizer on $K$ (and the variance inequality (1.3) for any global barycenter by taking $K = X$). Applying this with $F(y) = \frac{1}{2} d(z, y)^2$ defines the metric projection $\pi_K : X \to K$: for every $z \in X$, $\pi_K(z) \in K$ satisfies $d(z, \pi_K(z))^2 + d(\pi_K(z), y)^2 \le d(z, y)^2$ (hence $d(\pi_K(z), y) \le d(z, y)$) for all $y \in K$. When $\mu(K^c) = 0$ (or $p_1, \dots, p_m \in K$), it follows that $f_\mu(\pi_K(z)) \le f_\mu(z)$ for every $z \in X$, so the unique minimizer $\bar{x}$ of $f_\mu$ on $K$ is automatically a global barycenter on $X$, and (1.3) forces every global barycenter on $X$ to equal $\bar{x} \in K$.
+
+For a probability measure supported on $m \le 2$ points in $X$ (without any completeness assumption): the case $m = 1$ ($w_1 = 1$) is uniquely minimized at $p_1$; for $m = 2$ with $w_1 + w_2 = 1$, $w_1, w_2 \ge 0$, let $\gamma : [0, 1] \to X$ be the unique constant-speed geodesic from $p_1$ to $p_2$. Then $K = \gamma([0, 1])$ is isometric to $[0, d(p_1, p_2)]$ and is therefore compact, complete, and geodesically convex (by unique geodesicity), with minimum attained explicitly at $\bar{x} = \gamma(w_2)$: indeed, for every $z \in X$, (2.2) at $t = w_2$ reads $d(z, \gamma(w_2))^2 \le w_1 d(z, p_1)^2 + w_2 d(z, p_2)^2 - w_1 w_2 d(p_1, p_2)^2 = 2 f_{p, w}(z) - 2 f_{p, w}(\gamma(w_2))$.
+
+Finally, let $\iota : X \hookrightarrow \widehat{X}$ be the isometric embedding into the uniform Cauchy completion of $(X, d)$. Given $\hat{x}, \hat{y} \in \widehat{X}$, choose sequences $x_j, y_j \in X$ with $\iota(x_j) \to \hat{x}$ and $\iota(y_j) \to \hat{y}$, and let $\gamma_j : [0, 1] \to X$ be the constant-speed geodesic from $x_j$ to $y_j$. Applying (2.3) twice (first varying the right endpoint, then the left) yields the endpoint-convexity bound
+\begin{equation}
+d\bigl(\gamma_i(t), \gamma_j(t)\bigr) \le (1 - t)\,d(x_i, x_j) + t\,d(y_i, y_j) \qquad \text{for all } t \in [0, 1]. \tag{2.7}
+\end{equation}
+Hence $(\iota(\gamma_j(t)))_{j \ge 0}$ is Cauchy in $\widehat{X}$ for each $t \in [0, 1]$ and converges to a point $\hat{\gamma}(t) \in \widehat{X}$. Passing to the limit $j \to \infty$ in the constant-speed relation for $\gamma_j$ and in (1.7) (for dense $z = \iota(w)$, and then for all $\hat{z} \in \widehat{X}$ by continuity of distance) shows that $\widehat{X}$ satisfies global $\mathrm{CAT}(0)$ comparison. Since $\widehat{X}$ is complete, for any finitely supported probability measure $\mu = \sum_{i=1}^m w_i \delta_{p_i}$ on $X$, the pushforward $\hat{\mu} = \sum_{i=1}^m w_i \delta_{\iota(p_i)}$ has a unique barycenter $\hat{x} \in \widehat{X}$. Because $\iota(X)$ is dense in $\widehat{X}$ and $f_{\hat{\mu}}$ is continuous with $f_{\hat{\mu}}(\iota(x)) = f_\mu(x)$, we have $\inf_{X} f_\mu = \inf_{\widehat{X}} f_{\hat{\mu}} = f_{\hat{\mu}}(\hat{x})$. If $\hat{x} = \iota(x_*)$, then $x_*$ minimizes $f_\mu$ on $X$; conversely, if $x_* \in X$ minimizes $f_\mu$, then $f_{\hat{\mu}}(\iota(x_*)) = \inf_X f_\mu = f_{\hat{\mu}}(\hat{x})$, so uniqueness on $\widehat{X}$ gives $\hat{x} = \iota(x_*)$. This completes the proof of Theorem 1.6(i).
+\end{proof}
+
+\section{Sturm--Wronskian Cosine Comparison and Link Convex Geometry}
+
+\subsection{The flat-link spherical cosine inequality}
+
+The single analytic engine that simultaneously yields the triangle inequality, global $\mathrm{CAT}(0)$ comparison on $C_0^*(\Omega)$, global $\mathrm{CAT}(-1)$ comparison on $X_\Omega$, geodesic convexity of Euclidean and hyperbolic half-space caps, and convex-cone duality for directional cosines is the following sharp differential inequality for $\cos|\cdot - u|$ along Euclidean segments (reflecting Berestovskii's observation \cite{Berestovskii1986} that every convex subset of $\mathbb{R}^k$ of diameter $< \pi$ is a $\mathrm{CAT}(1)$ space).
+
+\begin{lemma}[Sturm--Wronskian cosine comparison]
+Let $k \ge 0$, and let $x, y, u \in \mathbb{R}^k$ satisfy $0 < L = |x - y| < \pi$, $|x - u| \le \pi$, and $|y - u| \le \pi$. Then for every $\lambda \in [0, 1]$,
+\begin{equation}
+\cos\bigl|(1 - \lambda)x + \lambda y - u\bigr| \ge \frac{\sin\bigl((1 - \lambda)L\bigr)\cos|x - u| + \sin(\lambda L)\cos|y - u|}{\sin L}. \tag{3.1}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set $e = L^{-1}(y - x)$ (so $|e| = 1$), $p = \langle x - u, e \rangle$, and $q^2 = |x - u|^2 - p^2 \ge 0$. For every $t \in [0, L]$, we have $x + t e = (1 - t/L)x + (t/L)y$ and $|x + t e - u|^2 = (t + p)^2 + q^2 \le \pi^2$ by convexity of $|\cdot - u|$. To eliminate any singularity at $u$, fix $\varepsilon \in (0, \pi/4)$ and consider the smooth function
+\[
+\rho_\varepsilon(t) = \sqrt{(t + p)^2 + q^2 + \varepsilon^2} > 0, \qquad g_\varepsilon(t) = \cos\rho_\varepsilon(t), \qquad t \in [0, L].
+\]
+Differentiating twice (using $\rho_\varepsilon' = (t + p)/\rho_\varepsilon$ and $\rho_\varepsilon'' = (q^2 + \varepsilon^2)/\rho_\varepsilon^3$) gives
+\begin{equation}
+g_\varepsilon''(t) + g_\varepsilon(t) = -\frac{q^2 + \varepsilon^2}{\rho_\varepsilon(t)^3}\bigl(\sin\rho_\varepsilon(t) - \rho_\varepsilon(t)\cos\rho_\varepsilon(t)\bigr). \tag{3.2}
+\end{equation}
+We verify that $\phi(\rho) = \sin\rho - \rho\cos\rho \ge 0$ for every $\rho \in [0, 5\pi/4]$: on $[0, \pi]$, $\phi(0) = 0$ and $\phi'(\rho) = \rho\sin\rho \ge 0$; on $(\pi, 5\pi/4]$, write $\rho = \pi + \theta$ with $\theta \in (0, \pi/4]$, so $\phi(\rho) = (\pi + \theta)\cos\theta - \sin\theta \ge \cos\theta - \sin\theta = \sqrt{2}\sin(\pi/4 - \theta) \ge 0$. Since $(t + p)^2 + q^2 + \varepsilon^2 \le \pi^2 + (\pi/4)^2 < (5\pi/4)^2$, we have $\rho_\varepsilon(t) \in (0, 5\pi/4]$ and therefore $g_\varepsilon''(t) + g_\varepsilon(t) \le 0$ for all $t \in [0, L]$.
+
+Let $b_\varepsilon(t) = \bigl(\sin(L - t) g_\varepsilon(0) + \sin(t) g_\varepsilon(L)\bigr)/\sin L$, which solves $b_\varepsilon'' + b_\varepsilon = 0$ with $b_\varepsilon(0) = g_\varepsilon(0)$ and $b_\varepsilon(L) = g_\varepsilon(L)$, and set $h = g_\varepsilon - b_\varepsilon$, so $h(0) = h(L) = 0$ and $h'' + h \le 0$ on $[0, L]$. For any $t_0 \in (0, L)$, define the two Wronskians $W_1(s) = h'(s)\sin s - h(s)\cos s$ and $W_2(s) = h'(s)\sin(L - s) + h(s)\cos(L - s)$. Since $\sin s \ge 0$ and $\sin(L - s) \ge 0$ on $[0, L]$, we have $W_1'(s) = (h''(s) + h(s))\sin s \le 0$ and $W_2'(s) = (h''(s) + h(s))\sin(L - s) \le 0$. Integrating from $0$ to $t_0$ and from $t_0$ to $L$ using $W_1(0) = W_2(L) = 0$ yields $h'(t_0)\sin t_0 \le h(t_0)\cos t_0$ and $-h'(t_0)\sin(L - t_0) \le h(t_0)\cos(L - t_0)$. Multiplying the first inequality by $\sin(L - t_0) > 0$ and the second by $\sin t_0 > 0$ and adding cancels $h'(t_0)$ and gives
+\[
+0 \le h(t_0)\bigl(\cos t_0 \sin(L - t_0) + \sin t_0 \cos(L - t_0)\bigr) = h(t_0)\sin L.
+\]
+Since $\sin L > 0$, we obtain $g_\varepsilon(t) \ge b_\varepsilon(t)$ for all $t \in [0, L]$ (the endpoints $t \in \{0, L\}$ being trivial). Setting $t = \lambda L$ and sending $\varepsilon \to 0^+$ yields (3.1).
+\end{proof}
+
+\subsection{Closest-point projection, inner-parallel exhaustion, Jung, and Radon--Helly}
+
+For any nonempty compact convex set $P \subset \mathbb{R}^k$ and any $v \in \mathbb{R}^k$, the unique closest point $q = \pi_P(v) \in P$ satisfies $\langle v - q, u - q \rangle \le 0$ and hence $|v - u|^2 \ge |v - q|^2 + |q - u|^2$ for all $u \in P$; in particular, $|q - u| \le |v - u|$, with strict inequality whenever $v \notin P$. Moreover, for any nonempty bounded open convex set $\Omega \subset \mathbb{R}^k$ containing a ball $B(v_0, \delta_0)$, setting $\rho_j = \delta_0/(2(j + 1))$ and $P_j = \{v \in \overline{\Omega} : |v - w| \ge \rho_j \text{ for all } w \notin \Omega\}$ produces nonempty compact convex sets $P_j \subset \Omega$ with $P_j \subseteq \mathrm{int}(P_{j+1})$ (indeed $B(v, \rho_j - \rho_{j+1}) \subseteq P_{j+1}$ for every $v \in P_j$) and $\bigcup_{j=0}^\infty P_j = \Omega$. Note also that for any nonempty bounded set $\Omega \subset \mathbb{R}^k$ with $\mathrm{diam}(\Omega) \le D$, a minimizing sequence of enclosing balls has centers staying inside $\overline{B}(v_0, D + 1)$, so Bolzano--Weierstrass yields a Chebyshev center $c_* \in \mathbb{R}^k$ with $\Omega \subseteq \overline{B}(c_*, \mathrm{rad}(\Omega))$. Finally, if $\Omega \subset \mathbb{R}^k$ is open with $\mathrm{diam}(\Omega) \le D$ ($D > 0$), then $|x - y| < D$ strictly for all $x, y \in \Omega$: if $x \ne y$, stepping to $y' = y + \varepsilon(y - x) \in \Omega$ for small $\varepsilon > 0$ gives $(1 + \varepsilon)|x - y| = |x - y'| \le D$.
+
+\begin{lemma}[Simultaneous cardinality and dimension Jung inequalities \cite{Jung1901}]
+Let $k \ge 0$, $m \ge 1$, $D \ge 0$, and $u_1, \dots, u_m \in \mathbb{R}^k$ with $|u_i - u_j| \le D$ for all $i, j$. Then there exists $c \in \mathbb{R}^k$ such that for all $i \in \{1, \dots, m\}$,
+\begin{equation}
+|u_i - c| \le \sqrt{\frac{m - 1}{2m}}\,D \qquad \text{and} \qquad |u_i - c| \le \sqrt{\frac{k}{2(k + 1)}}\,D. \tag{3.3}
+\end{equation}
+Consequently, every nonempty set $\Omega \subset \mathbb{R}^k$ with $\mathrm{diam}(\Omega) \le D$ satisfies $\mathrm{rad}(\Omega) \le \sqrt{k/(2(k + 1))}\,D$.
+\end{lemma}
+
+\begin{proof}
+Let $c \in \mathrm{conv}\{u_1, \dots, u_m\}$ minimize the continuous function $x \mapsto \max_{1 \le i \le m} |u_i - x|$ on the compact set $\mathrm{conv}\{u_1, \dots, u_m\}$, and put $R = \max_i |u_i - c| \ge 0$. If $R = 0$, (3.3) is immediate; assume $R > 0$ and let $A = \{i : |u_i - c| = R\} \ne \emptyset$. We claim that $c \in K_A = \mathrm{conv}\{u_i : i \in A\}$. Otherwise, let $q \in K_A$ be the closest point to $c$, so $|q - c| > 0$ and $\langle u_i - c, q - c \rangle \ge |q - c|^2$ for all $i \in A$. Setting $c_t = (1 - t)c + t q \in \mathrm{conv}\{u_1, \dots, u_m\}$ for $t \in (0, 1)$, every $i \in A$ satisfies $|u_i - c_t|^2 \le R^2 - t(2 - t)|q - c|^2 < R^2$, while for small enough $t > 0$ every $i \notin A$ also satisfies $|u_i - c_t| \le |u_i - c| + t|q - c| < R$, contradicting minimality of $R$.
+
+Among all representations $c = \sum_{i=1}^m \alpha_i u_i$ with $\alpha_i \ge 0$, $\sum_{i=1}^m \alpha_i = 1$, and $\alpha_i = 0$ for $i \notin A$, pick one minimizing the cardinality $N = |S|$ of $S = \{i : \alpha_i > 0\} \subseteq A$. Certainly $1 \le N \le m$. Moreover, $N \le k + 1$ by Caratheodory's reduction: if $N > k + 1$, the linear map $\mathbb{R}^S \to \mathbb{R} \times \mathbb{R}^k$, $\beta \mapsto (\sum_{i \in S} \beta_i, \sum_{i \in S} \beta_i u_i)$, has nontrivial kernel; choosing $\beta \ne 0$ in the kernel (which must have some $\beta_i > 0$ since $\sum_{i \in S} \beta_i = 0$) and setting $\tau = \min\{\alpha_i/\beta_i : i \in S,\,\beta_i > 0\} > 0$, the vector $\alpha_i' = \alpha_i - \tau \beta_i$ ($i \in S$) yields a valid convex representation of $c$ with strictly smaller support. Now $\sum_{i=1}^m \alpha_i(u_i - c) = 0$ and $|u_i - c| = R$ on $S$, so
+\[
+2R^2 = \sum_{i, j = 1}^m \alpha_i \alpha_j |u_i - u_j|^2 \le D^2\left(1 - \sum_{i \in S} \alpha_i^2\right) \le D^2\left(1 - \frac{1}{N}\right) = \frac{N - 1}{N}\,D^2
+\]
+by Cauchy--Schwarz ($1 = (\sum_{i \in S} \alpha_i)^2 \le N \sum_{i \in S} \alpha_i^2$). Since $(N - 1)/(2N)$ is nondecreasing in $N \ge 1$ and $N \le \min(m, k + 1)$, both bounds in (3.3) follow. For general nonempty $\Omega \subset \mathbb{R}^k$ with $\mathrm{diam}(\Omega) \le D$, put $R_k = \sqrt{k/(2(k+1))}\,D$ and fix $v_0 \in \Omega$: every finite subfamily of the closed balls $\{\overline{B}(v, R_k) : v \in \Omega\}$ has nonempty intersection inside the compact ball $\overline{B}(v_0, R_k)$, so $\bigcap_{v \in \Omega} \overline{B}(v, R_k) \ne \emptyset$ and $\mathrm{rad}(\Omega) \le R_k$.
+\end{proof}
+
+\begin{lemma}[Radon--Helly finite witness \cite{DanzerGrunbaumKlee1963}]
+Let $\Omega \subset \mathbb{R}^k$ be nonempty with $\mathrm{rad}(\Omega) > \pi/2$. Then there exist an integer $1 \le m \le k + 1$, points $u_1, \dots, u_m \in \Omega$, and $R_* > \pi/2$ such that $\max_{1 \le i \le m} |v - u_i| \ge R_*$ for every $v \in \mathbb{R}^k$.
+\end{lemma}
+
+\begin{proof}
+Put $R_* = \frac{1}{2}(\pi/2 + \mathrm{rad}(\Omega)) \in (\pi/2, \mathrm{rad}(\Omega))$. Then $\bigcap_{v \in \Omega} \overline{B}(v, R_*) = \emptyset$. Fixing $v_0 \in \Omega$, compactness of $\overline{B}(v_0, R_*)$ yields a finite subset $F \subseteq \Omega$ with $\bigcap_{u \in F} \overline{B}(u, R_*) = \emptyset$. Choose such $F = \{u_1, \dots, u_m\}$ of minimum cardinality $m \ge 1$. Suppose for contradiction that $m > k + 1$. By minimality of $m$, for each $i \in \{1, \dots, m\}$ there exists $x_i \in \bigcap_{j \ne i} \overline{B}(u_j, R_*)$. Since $\dim(\mathbb{R} \times \mathbb{R}^k) = k + 1 < m$, there exists $\beta \in \mathbb{R}^m \setminus \{0\}$ with $\sum_{i=1}^m \beta_i = 0$ and $\sum_{i=1}^m \beta_i x_i = 0$. Let $S_+ = \{i : \beta_i > 0\}$ and $S_- = \{i : \beta_i < 0\}$, which are disjoint and nonempty with common weight $\Lambda = \sum_{i \in S_+} \beta_i = \sum_{i \in S_-} (-\beta_i) > 0$. The Radon point
+\[
+x_* = \sum_{i \in S_+} \frac{\beta_i}{\Lambda}\,x_i = \sum_{i \in S_-} \frac{-\beta_i}{\Lambda}\,x_i
+\]
+belongs to $\overline{B}(u_j, R_*)$ for every $j$ (using the $S_-$ convex combination if $j \in S_+$, and the $S_+$ convex combination if $j \notin S_+$), contradicting $\bigcap_{j=1}^m \overline{B}(u_j, R_*) = \emptyset$. Thus $m \le k + 1$, and every $v \in \mathbb{R}^k$ satisfies $|v - u_i| > R_*$ for at least one $i$.
+\end{proof}
+
+\subsection{Scaled directional-cosine cone separation and regular-simplex links}
+
+\begin{lemma}[Convex-cone separation for directional cosines]
+Let $m \ge 1$ and let $u_1, \dots, u_m \in \mathbb{R}^k$ satisfy $|u_i - u_j| < \pi$ for all $i, j$ and $\max_{1 \le i \le m} |v - u_i| \ge R_*$ for all $v \in \mathbb{R}^k$, where $R_* > \pi/2$. Then there exist probability weights $w_1, \dots, w_m \ge 0$ with $\sum_{i=1}^m w_i = 1$ and a constant $c_0 > 0$ such that
+\begin{equation}
+\sum_{i=1}^m w_i \cos|v - u_i| \le -c_0 \qquad \text{for every } v \in \mathbb{R}^k \text{ with } \max_{1 \le i \le m} |v - u_i| \le \pi. \tag{3.4}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set $\beta = \frac{1}{2}\bigl(1 + \pi/(2R_*)\bigr) \in (0, 1)$, so that $\beta R_* = \frac{1}{2}(R_* + \pi/2) > \pi/2$. Let $P = \mathrm{conv}\{u_1, \dots, u_m\}$, which is nonempty, compact, and convex with $|v_1 - v_2| < \pi$ for all $v_1, v_2 \in P$. For each $v \in P$, some index $i$ satisfies $\pi/2 < \beta R_* \le \beta|v - u_i| < \beta \pi < \pi$, whence $-\cos(\beta|v - u_i|) > 0$. By compactness of $P$, $\eta = \min_{v \in P} \max_{1 \le i \le m} (-\cos(\beta|v - u_i|)) > 0$.
+
+Define the epigraph cone in $\mathbb{R}^m$:
+\begin{equation}
+C = \bigl\{y \in \mathbb{R}^m : \text{there exist } r \ge 0 \text{ and } v \in P \text{ with } y_i \ge -r\cos(\beta|v - u_i|) \text{ for all } i\bigr\}. \tag{3.5}
+\end{equation}
+Clearly $0 \in C$ ($r = 0$). We prove that $C$ is convex: given $(r_1, v_1)$ and $(r_2, v_2)$ with $r_1, r_2 > 0$, $v_1, v_2 \in P$ ($v_1 \ne v_2$), and $t \in (0, 1)$, put $L_\beta = \beta|v_1 - v_2| \in (0, \pi)$, $X_1 = (1 - t)r_1 + t r_2 \cos L_\beta$, $X_2 = t r_2 \sin L_\beta > 0$, $r_t = \sqrt{X_1^2 + X_2^2} > 0$, and $s_t = \arccos(X_1/r_t) \in (0, \pi)$. Then $r_t \cos s_t = X_1$, $r_t \sin s_t = X_2 = t r_2 \sin L_\beta$, and $r_t \sin(L_\beta - s_t) = X_1 \sin L_\beta - X_2 \cos L_\beta = (1 - t)r_1 \sin L_\beta > 0$, forcing $s_t \in (0, L_\beta)$. Setting $\lambda = s_t/L_\beta \in (0, 1)$ and $v_t = (1 - \lambda)v_1 + \lambda v_2 \in P$, Lemma 3.1 applied to the rescaled points $\beta v_1, \beta v_2, \beta u_i$ gives
+\begin{align*}
+r_t \cos(\beta|v_t - u_i|) &\ge \frac{r_t \sin(L_\beta - s_t)}{\sin L_\beta}\cos(\beta|v_1 - u_i|) + \frac{r_t \sin s_t}{\sin L_\beta}\cos(\beta|v_2 - u_i|) \\
+&= (1 - t)r_1 \cos(\beta|v_1 - u_i|) + t r_2 \cos(\beta|v_2 - u_i|)
+\end{align*}
+for all $i$ (and the degenerate cases $(1 - t)r_1 = 0$, $t r_2 = 0$, or $v_1 = v_2$ are immediate), confirming convexity of $C$. Moreover, $C$ is closed: any witness $(r, v)$ for $y \in C$ obeys $r\eta \le \max_i y_i \le |y|$, so along any convergent sequence $y^{(j)} \to y$ the radii $r^{(j)} \in [0, |y^{(j)}|/\eta]$ and points $v^{(j)} \in P$ admit a convergent subsequence. Finally, $z_0 = (-1, \dots, -1) \notin C$ because every $y \in C$ has $\max_i y_i \ge r\eta \ge 0 > -1$.
+
+Let $q \in C$ be the unique closest point to $z_0$ (obtained on the compact convex intersection $C \cap \overline{B}(z_0, 2|z_0| + 1)$, which contains $0$ so $|q - z_0| \le |z_0| < 2|z_0| + 1$), and set $a = q - z_0 \in \mathbb{R}^m \setminus \{0\}$. Then $\langle a, y - q \rangle \ge 0$ for every $y \in C$. Testing $y = q + e_i \in C$ gives $a_i \ge 0$ for all $i$, so $\sum_{i=1}^m a_i > 0$ since $a \ne 0$. Testing $y_i = -M\cos(\beta|v - u_i|)$ ($M > 0$, $v \in P$), dividing by $M$, and letting $M \to \infty$ gives $\sum_{i=1}^m a_i \cos(\beta|v - u_i|) \le 0$. Setting $w_i = a_i / \sum_{j=1}^m a_j$, we have $w_i \ge 0$, $\sum_{i=1}^m w_i = 1$, and $\sum_{i=1}^m w_i \cos(\beta|v - u_i|) \le 0$ for all $v \in P$. Since $\beta \in (0, 1)$ and $\cos$ is strictly decreasing on $[0, \pi]$, for every $v \in P$ we have $w_i \cos|v - u_i| \le w_i \cos(\beta|v - u_i|)$ for all $i$, and at least one index $i_0$ has both $w_{i_0} > 0$ and $|v - u_{i_0}| > 0$ (otherwise $\sum_{i=1}^m w_i \cos(\beta|v - u_i|) = \sum_{i=1}^m w_i = 1$, impossible), giving strict inequality $\sum_{i=1}^m w_i \cos|v - u_i| < 0$ on $P$. By compactness of $P$, $c_0 = -\max_{v \in P} \sum_{i=1}^m w_i \cos|v - u_i| > 0$. Finally, for any $v \in \mathbb{R}^k$ with $\max_i |v - u_i| \le \pi$, its closest-point projection $q_v \in P$ satisfies $0 \le |q_v - u_i| \le |v - u_i| \le \pi$, so $\cos|v - u_i| \le \cos|q_v - u_i|$ and $\sum_{i=1}^m w_i \cos|v - u_i| \le \sum_{i=1}^m w_i \cos|q_v - u_i| \le -c_0$.
+\end{proof}
+
+\begin{lemma}[Explicit Helmert regular-simplex link and cyclic cosine bound]
+Let $m \ge 3$, $k \ge m - 1$, and $D_*(m) < s < D < \pi$, and define $R$ and $c_0$ by (1.16). Then $R \in (\pi/2, \pi)$, $c_0 > 0$, and there exist an admissible link $\Omega \subset \mathbb{R}^k$ with $\mathrm{diam}(\Omega) = D$ (and $|x - y| < D$ on $\Omega$), $0 \in \Omega$, $\mathrm{rad}(\Omega) \ge R > \pi/2$, and points $u_1, \dots, u_m \in \Omega$ with $|u_i - u_j| = s$ ($i \ne j$) and $|u_i| = R$ such that
+\begin{equation}
+\frac{1}{m} \sum_{i=1}^m \cos|v - u_i| \le -c_0 = \bigl(\cos(s/2)\bigr)^{m - 1} \cos R < 0 \qquad \text{for all } v \in \Omega. \tag{3.6}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Define the Helmert vectors $e_0, \dots, e_{m-1} \in \mathbb{R}^k$ by setting, for $0 \le \ell < m - 1$ (with $d = \ell + 1 \in \{1, \dots, m - 1\}$), the $\ell$-th coordinate of $e_i$ equal to $1/\sqrt{d(d+1)}$ if $i < d$, $-d/\sqrt{d(d+1)}$ if $i = d$, and $0$ if $i > d$, and setting all coordinates $\ell \ge m - 1$ equal to $0$. By telescoping $\sum_{d=r+1}^{m-1} \frac{1}{d(d+1)} = \frac{1}{r+1} - \frac{1}{m}$, one obtains $\langle e_i, e_j \rangle = \delta_{ij} - 1/m$ for all $0 \le i, j < m$. Hence $\sum_{i=0}^{m-1} e_i = 0$ and $|\sum_{i=0}^{m-1} \gamma_i e_i|^2 = \sum_{i=0}^{m-1} \gamma_i^2$ whenever $\sum_{i=0}^{m-1} \gamma_i = 0$. The linear operator $\Pi_H(v) = \sum_{i=0}^{m-1} \langle v, e_i \rangle e_i$ is the orthogonal projection of $\mathbb{R}^k$ onto $\mathrm{span}\{e_0, \dots, e_{m-1}\} = \mathbb{R}^{m-1} \times \{0\}^{k-(m-1)}$, satisfying $|x|^2 = |\Pi_H(x)|^2 + |x - \Pi_H(x)|^2$, with $x = \Pi_H(x)$ when $k = m - 1$.
+
+Set $u_i = (s/\sqrt{2})e_i$ (relabeled $i = 1, \dots, m$). Then $|u_i - u_j| = s$ for $i \ne j$, $|u_i| = s\sqrt{(m-1)/(2m)} = R$, and $\sum_{i=1}^m u_i = 0$. Since $s > D_*(m) = \pi\sqrt{m/(2(m-1))}$ and $s < \pi$, we have $\pi/2 < R < s < \pi$, $\cos R < 0$, $\cos(s/2) > 0$, and $c_0 > 0$. Set $D' = D$ and $\eta = 1$ if $k = m - 1$, and set $D' = (s + D)/2 \in (s, D)$ and $\eta = \frac{1}{2}\sqrt{D^2 - D'^2} > 0$ if $k > m - 1$. Define affine functions $\alpha_i(v) = \frac{1}{m} + \frac{\sqrt{2}}{D'}\langle v, e_i \rangle$ (satisfying $\sum_{i=1}^m \alpha_i(v) = 1$) and let
+\begin{equation}
+\Omega = \bigl\{v \in \mathbb{R}^k : \alpha_i(v) > 0 \text{ for all } i \text{ and } |v - \Pi_H(v)| < \eta\bigr\}. \tag{3.7}
+\end{equation}
+When $k = m - 1$, $\Omega$ is precisely the open regular $(m-1)$-simplex of edge length $D$; when $k > m - 1$, $\Omega$ is the open orthogonal cylinder over the regular $(m-1)$-simplex of edge length $D'$ with fiber radius $\eta$. In both cases $\Omega$ is open, convex, and contains $0$ (with $\alpha_i(0) = 1/m$) and every $u_i$ (with $\alpha_j(u_i) = (1 - s/D')/m + (s/D')\delta_{ij} > 0$ and $u_i - \Pi_H(u_i) = 0$). For any $x, y \in \Omega$, we have $|\Pi_H(x - y)|^2 = \frac{1}{2} D'^2 \sum_{i=1}^m (\alpha_i(x) - \alpha_i(y))^2 \le D'^2$ (since $\sum \alpha_i^2 \le 1$ and $\sum \alpha_i(x)\alpha_i(y) > 0$) and $|(x - y) - \Pi_H(x - y)|^2 \le D^2 - D'^2$ (zero if $k = m - 1$, and $< (2\eta)^2 = D^2 - D'^2$ if $k > m - 1$), so $|x - y| \le D < \pi$; conversely, taking $x_\delta = (1 - \delta)((D'/\sqrt{2})e_0 + f_\perp)$ and $y_\delta = (1 - \delta)((D'/\sqrt{2})e_1 - f_\perp)$ (with $f_\perp = 0$ if $k = m - 1$ and $f_\perp = \eta\,\mathbf{e}_k$ if $k > m - 1$) gives $x_\delta, y_\delta \in \Omega$ and $|x_\delta - y_\delta| = (1 - \delta)D \to D$ as $\delta \to 0^+$. Thus $\Omega$ is an admissible link with exact diameter $D$. For any center $c \in \mathbb{R}^k$, $\sum_{i=1}^m |u_i - c|^2 = m R^2 + m|c|^2 \ge m R^2$, so $\mathrm{rad}(\Omega) \ge R > \pi/2$.
+
+It remains to establish (3.6). Let $P = \mathrm{conv}\{u_1, \dots, u_m\}$ (which has diameter $s$) and $S(x) = \frac{1}{m} \sum_{i=1}^m \cos|x - u_i|$. For any $x, y \in P$, $\lambda \in [0, 1]$, and $M \le 0$ with $S(x) \ge M$ and $S(y) \ge M$, we claim that $S((1 - \lambda)x + \lambda y) \ge M/\cos(s/2)$: if $x = y$ this is immediate since $\cos(s/2) \in (0, 1]$; if $0 < L = |x - y| \le s < \pi$, averaging (3.1) over $i = 1, \dots, m$ yields
+\[
+S\bigl((1 - \lambda)x + \lambda y\bigr) \ge \frac{\sin((1 - \lambda)L)}{\sin L}\,S(x) + \frac{\sin(\lambda L)}{\sin L}\,S(y) \ge \frac{\sin((1 - \lambda)L) + \sin(\lambda L)}{\sin L}\,M,
+\]
+and because $M \le 0$ while $\bigl(\sin((1 - \lambda)L) + \sin(\lambda L)\bigr)/\sin L = \cos\bigl((\tfrac{1}{2} - \lambda)L\bigr)/\cos(L/2) \le 1/\cos(L/2) \le 1/\cos(s/2)$, the claim follows. Now take any $q = \sum_{i=1}^m \gamma_i u_i \in P$ ($\gamma_i \ge 0$, $\sum_i \gamma_i = 1$), let $q^{(r)} \in P$ ($r = 0, \dots, m - 1$) denote its $m$ cyclic vertex permutations (each having $S(q^{(r)}) = S(q)$ by $S_m$-symmetry of the Gram matrix of $\{u_i\}$), and form the partial averages $b_j = \frac{1}{j + 1} \sum_{r=0}^j q^{(r)} \in P$, which satisfy $b_0 = q$, $b_j = (1 - \frac{1}{j+1})b_{j-1} + \frac{1}{j+1} q^{(j)}$, and $b_{m-1} = \frac{1}{m}\sum_{i=1}^m u_i = 0$. Setting $M_0 = \min(0, S(q)) \le 0$, induction on $j = 0, \dots, m - 1$ (noting $M_0/(\cos(s/2))^{j-1} \le M_0 \le S(q^{(j)})$) gives $S(b_j) \ge M_0/(\cos(s/2))^j$. At $j = m - 1$, $S(0) = \cos R$, so $M_0 \le (\cos(s/2))^{m-1}\cos R = -c_0 < 0$; hence $M_0 = S(q)$ and $S(q) \le -c_0$. For any $v \in \Omega$, projecting $v$ to $q = \pi_P(v) \in P$ gives $0 \le |q - u_i| \le |v - u_i| < \pi$, hence $S(v) \le S(q) \le -c_0$.
+\end{proof}
+
+\section{\texorpdfstring{Punctured Euclidean $\mathrm{CAT}(0)$ Cones}{Punctured Euclidean CAT(0) Cones}}
+
+Let $\Omega \subset \mathbb{R}^k$ be an admissible link and consider $C_0^*(\Omega) = (0, \infty) \times \Omega$ with $d_0$ given by (1.11). Since $\cos|v_1 - v_2| \le 1$, the radicand obeys $r_1^2 + r_2^2 - 2 r_1 r_2 \cos|v_1 - v_2| \ge (r_1 - r_2)^2 \ge 0$, and vanishes if and only if $r_1 = r_2$ and $\cos|v_1 - v_2| = 1$, hence $|v_1 - v_2| = 0$ (as $|v_1 - v_2| < \pi$).
+
+\begin{proposition}[Geodesics, global $\mathrm{CAT}(0)$ comparison, and topology of $C_0^*(\Omega)$]
+For every admissible link $\Omega \subset \mathbb{R}^k$, $(C_0^*(\Omega), d_0)$ is a locally compact, contractible, simply connected, incomplete, uniquely geodesic $\mathrm{CAT}(0)$ metric space homeomorphic to $(0, \infty) \times \Omega$.
+\end{proposition}
+
+\begin{proof}
+Given $z_1 = (r_1, v_1)$ and $z_2 = (r_2, v_2)$ in $C_0^*(\Omega)$, define $\gamma : [0, 1] \to C_0^*(\Omega)$ as follows. If $v_1 = v_2$, put $\gamma(t) = ((1 - t)r_1 + t r_2, v_1)$; then $d_0(\gamma(s), \gamma(t)) = |s - t||r_1 - r_2| = |s - t|d_0(z_1, z_2)$ and (2.2) is an algebraic identity for $d_0$. If $v_1 \ne v_2$, put $L = |v_1 - v_2| \in (0, \pi)$, $X_1(t) = (1 - t)r_1 + t r_2 \cos L$, $X_2(t) = t r_2 \sin L$, $r(t) = \sqrt{X_1(t)^2 + X_2(t)^2} > 0$, $s(t) = \arccos(X_1(t)/r(t)) \in [0, L]$ (since $r(t)\sin s(t) = X_2(t) \ge 0$ and $r(t)\sin(L - s(t)) = (1 - t)r_1 \sin L \ge 0$), and $v(t) = (1 - s(t)/L)v_1 + (s(t)/L)v_2 \in \Omega$ by convexity of $\Omega$, so $\gamma(t) = (r(t), v(t)) \in C_0^*(\Omega)$ with $\gamma(0) = z_1$ and $\gamma(1) = z_2$. Because $|v(s) - v(t)| = |s(s) - s(t)|$, we have $r(s)r(t)\cos|v(s) - v(t)| = X_1(s)X_1(t) + X_2(s)X_2(t)$ and thus $d_0(\gamma(s), \gamma(t)) = |(X_1(s) - X_1(t), X_2(s) - X_2(t))| = |s - t|\,d_0(z_1, z_2)$. For any $z = (r, v) \in C_0^*(\Omega)$ and $t \in [0, 1]$, Lemma 3.1 gives
+\begin{equation}
+\begin{aligned}
+r(t)\cos|v - v(t)| &\ge \frac{r(t)\sin(L - s(t))}{\sin L}\cos|v - v_1| + \frac{r(t)\sin s(t)}{\sin L}\cos|v - v_2| \\
+&= (1 - t)r_1 \cos|v - v_1| + t r_2 \cos|v - v_2|.
+\end{aligned} \tag{4.1}
+\end{equation}
+Combining (4.1) with $r(t)^2 = (1 - t)r_1^2 + t r_2^2 - t(1 - t)d_0(z_1, z_2)^2$ and multiplying (4.1) by $-2r < 0$ yields the segment comparison inequality
+\begin{equation}
+d_0\bigl(z, \gamma(t)\bigr)^2 \le (1 - t)\,d_0(z, z_1)^2 + t\,d_0(z, z_2)^2 - t(1 - t)\,d_0(z_1, z_2)^2. \tag{4.2}
+\end{equation}
+Note that (4.2) itself immediately implies the triangle inequality for $d_0$: given $z_1, z_2, z_3$ with $a = d_0(z_2, z_1) > 0$ and $b = d_0(z_2, z_3) > 0$, substituting $z = z_2$ and $t = a/(a + b)$ into (4.2) for $z_1, z_3$ gives $0 \le d_0(z_2, \gamma(t))^2 \le \frac{ab}{(a + b)^2}\bigl((a + b)^2 - d_0(z_1, z_3)^2\bigr)$, whence $d_0(z_1, z_3) \le a + b$. Thus $(C_0^*(\Omega), d_0)$ is a metric space satisfying global $\mathrm{CAT}(0)$ comparison (take $t = 1/2$ in (4.2)), hence uniquely geodesic by Lemma 2.3.
+
+The identity map $(C_0^*(\Omega), d_0) \to (0, \infty) \times \Omega$ has continuous inverse because $d_0$ is continuous in $(r, v)$, and is itself continuous because $|r_1 - r_2| \le d_0(z_1, z_2)$ and $|v_1 - v_2| = \arccos\bigl((r_1^2 + r_2^2 - d_0(z_1, z_2)^2)/(2 r_1 r_2)\bigr)$. Since $(0, \infty) \times \Omega$ is open and convex in $\mathbb{R} \times \mathbb{R}^k$, $C_0^*(\Omega)$ is locally compact, contractible, and simply connected. Finally, for fixed $v_0 \in \Omega$, the sequence $z_j = (1/(j + 1), v_0)$ satisfies $d_0(z_i, z_j) = |1/(i + 1) - 1/(j + 1)|$ and is Cauchy, yet any limit $z$ would have radius $\lim_{j \to \infty} 1/(j + 1) = 0$, impossible.
+\end{proof}
+
+\begin{proposition}[Euclidean directional-cosine criterion and half-space exhaustion]
+Let $\Omega \subset \mathbb{R}^k$ be an admissible link.
+(i) For any $m \ge 1$, $p_i^E = (r_i, u_i) \in C_0^*(\Omega)$, and $w_i > 0$ with $\sum_{i=1}^m w_i = 1$, the Frechet energy satisfies
+\begin{equation}
+f_{p^E, w}(r, v) = \frac{1}{2}\sum_{i=1}^m w_i r_i^2 + \frac{1}{2}\,r^2 - r\,G(v), \tag{4.3}
+\end{equation}
+with $G$ from (1.19), and a barycenter exists in $C_0^*(\Omega)$ if and only if $\max_{v \in P} G(v) > 0$, where $P = \mathrm{conv}\{u_1, \dots, u_m\}$; when this holds, the unique barycenter $(r_*, v_*)$ obeys $v_* \in P$ and $r_* = G(v_*) = \max_{v \in \Omega} G(v)$.
+(ii) If $\mathrm{rad}(\Omega) \le \pi/2$, then $(C_0^*(\Omega), d_0)$ admits a compact geodesically convex exhaustion.
+\end{proposition}
+
+\begin{proof}
+(i) Identity (4.3) is obtained by expanding $d_0((r, v), (r_i, u_i))^2$ and using $\sum_{i=1}^m w_i = 1$. For every $v \in \Omega$, the projection $q = \pi_P(v) \in P$ obeys $|q - u_i| \le |v - u_i| < \pi$ (with strict inequality when $v \notin P$), so $G(v) \le G(q)$ (and $G(v) < G(q)$ if $v \notin P$). If $(r_*, v_*) \in C_0^*(\Omega)$ minimizes $f_{p^E, w}$, minimizing (4.3) in $r > 0$ forces $G(v_*) > 0$ (otherwise $f_{p^E, w}(r_*/2, v_*) < f_{p^E, w}(r_*, v_*)$) and $r_* = G(v_*)$; comparing with $(G(v), v)$ for $G(v) > 0$ shows $G(v) \le G(v_*)$ for all $v \in \Omega$, forcing $v_* \in P$. Conversely, if $G(v_0) > 0$ for some $v_0 \in P$, let $v_* \in P \subseteq \Omega$ maximize the continuous function $G$ on compact $P$, so $M = G(v_*) > 0$; for every $(r, v) \in C_0^*(\Omega)$, $G(v) \le M$ gives $\frac{1}{2}r^2 - r G(v) \ge \frac{1}{2}r^2 - r M = -\frac{1}{2}M^2 + \frac{1}{2}(r - M)^2 \ge -\frac{1}{2}M^2$, so $(M, v_*)$ is a global barycenter.
+
+(ii) Assume $\mathrm{rad}(\Omega) \le \pi/2$ and choose $c_* \in \mathbb{R}^k$ with $\Omega \subseteq \overline{B}(c_*, \pi/2)$. Openness of $\Omega$ yields strict inequality $|v - c_*| < \pi/2$, hence $\cos|v - c_*| > 0$, for every $v \in \Omega$ (if $v \ne c_*$, step slightly to $v + \varepsilon(v - c_*) \in \Omega$). Let $(P_j)_{j \ge 0}$ be an inner-parallel compact convex exhaustion of $\Omega$, and define
+\begin{equation}
+K_j^E = \Bigl\{(r, v) \in C_0^*(\Omega) : v \in P_j,\; r\cos|v - c_*| \ge \frac{1}{j + 2},\; r \le j + 2\Bigr\}. \tag{4.4}
+\end{equation}
+Each $K_j^E$ is compact (closed in $[0, j + 2] \times P_j$ and uniformly bounded away from $r = 0$), satisfies $K_j^E \subseteq \mathrm{int}(K_{j+1}^E)$, and $\bigcup_{j=0}^\infty K_j^E = C_0^*(\Omega)$. Along the unique geodesic $\gamma(t) = (r(t), v(t))$ between $z_1, z_2 \in K_j^E$, we have $v(t) \in P_j$ by convexity of $P_j$, $r(t) \le (1 - t)r_1 + t r_2 \le j + 2$ (as $r(t)^2 = (1 - t)^2 r_1^2 + t^2 r_2^2 + 2t(1 - t)r_1 r_2 \cos L \le ((1 - t)r_1 + t r_2)^2$), and $r(t)\cos|v(t) - c_*| \ge (1 - t)r_1 \cos|v_1 - c_*| + t r_2 \cos|v_2 - c_*| \ge 1/(j + 2)$ by (4.1) applied at $c_*$ (since $|v_\nu - c_*| < \pi/2 < \pi$). Thus every $K_j^E$ is geodesically convex.
+\end{proof}
+
+Combining Proposition 4.1, Proposition 4.2(i), and Lemma 3.5 with $k = 2$, $m = 3$, $s = (2 D_*(3) + \pi)/3$, $D = (D_*(3) + 2\pi)/3$, $r_i = 1$, and $w_i = 1/3$ immediately refutes finite-barycenter existence on locally compact uniquely geodesic $\mathrm{CAT}(0)$ metric spaces (since $G(v) = \frac{1}{3}\sum_{i=1}^3 \cos|v - u_i| \le -c_0 < 0$ for all $v \in \Omega$).
+
+\section{Smooth Hyperbolic Warped Cones and Finite-Time Gradient-Flow Escape}
+
+\subsection{\texorpdfstring{Global $\mathrm{CAT}(-1)$ geometry and topology of $X_\Omega$}{Global CAT(-1) geometry and topology of X Omega}}
+
+Let $\Omega \subset \mathbb{R}^k$ be an admissible link and consider $X_\Omega = (0, \infty) \times \Omega$ with $d_g$ given by (1.10). For $r_1, r_2 > 0$ and $\theta = |v_1 - v_2| \in [0, \pi)$, we have
+\begin{equation}
+\cosh r_1 \cosh r_2 - \sinh r_1 \sinh r_2 \cos\theta = \cosh(r_1 - r_2) + \sinh r_1 \sinh r_2\,(1 - \cos\theta) \ge \cosh(r_1 - r_2) \ge 1, \tag{5.1}
+\end{equation}
+with equality to $1$ if and only if $r_1 = r_2$ and $v_1 = v_2$.
+
+\begin{proof}[Proof of Theorem 1.1(i)--(ii)]
+Given $z_1 = (r_1, v_1)$ and $z_2 = (r_2, v_2)$ in $X_\Omega$, set $d = d_g(z_1, z_2) \ge 0$. If $v_1 = v_2$, then $d = |r_1 - r_2|$ and the radial curve $\gamma(t) = ((1 - t)r_1 + t r_2, v_1)$ obeys $d_g(\gamma(s), \gamma(t)) = |s - t|d$ as well as the exact identity
+\begin{equation}
+\sinh(d)\cosh d_g\bigl(z, \gamma(t)\bigr) = \sinh\bigl((1 - t)d\bigr)\cosh d_g(z, z_1) + \sinh(t d)\cosh d_g(z, z_2) \tag{5.2}
+\end{equation}
+for all $z \in X_\Omega$ and $t \in [0, 1]$ (because both $\cosh r(t)$ and $\sinh r(t)$ satisfy the same two-point hyperbolic sine interpolation identity). If $v_1 \ne v_2$, then $L = |v_1 - v_2| \in (0, \pi)$ and $d > 0$. Put
+\begin{equation}
+\alpha(t) = \frac{\sinh((1 - t)d)}{\sinh d}, \qquad \beta(t) = \frac{\sinh(t d)}{\sinh d}, \tag{5.3}
+\end{equation}
+and define the planar hyperboloid curve $Y(t) = (Y_0(t), Y_1(t), Y_2(t))$ by
+\begin{equation}
+\begin{aligned}
+Y_0(t) &= \alpha(t)\cosh r_1 + \beta(t)\cosh r_2, \\
+Y_1(t) &= \alpha(t)\sinh r_1 + \beta(t)\sinh r_2 \cos L, \qquad
+Y_2(t) = \beta(t)\sinh r_2 \sin L.
+\end{aligned} \tag{5.4}
+\end{equation}
+Using $\cosh d = \cosh r_1 \cosh r_2 - \sinh r_1 \sinh r_2 \cos L$ and the hyperbolic addition formula, $Y$ satisfies the exact Minkowski inner-product identity
+\begin{equation}
+Y_0(s)Y_0(t) - Y_1(s)Y_1(t) - Y_2(s)Y_2(t) = \cosh\bigl((s - t)d\bigr) \qquad \text{for all } s, t \in \mathbb{R}. \tag{5.5}
+\end{equation}
+In particular, $Y_0(t)^2 - Y_1(t)^2 - Y_2(t)^2 = 1$, and for $t \in [0, 1]$ we have $Y_1(t)^2 + Y_2(t)^2 > 0$ (since $Y_1(0) = \sinh r_1 > 0$ and $Y_2(t) > 0$ for $t \in (0, 1]$), so $Y_0(t) > 1$. Set $r(t) = \mathrm{arcosh}(Y_0(t)) > 0$ (so $\cosh r(t) = Y_0(t)$ and $\sinh r(t) = \sqrt{Y_1(t)^2 + Y_2(t)^2} > 0$), $s(t) = \arccos(Y_1(t)/\sinh r(t))$, and $v(t) = (1 - s(t)/L)v_1 + (s(t)/L)v_2$. Then
+\begin{equation}
+\begin{aligned}
+\sinh r(t)\cos s(t) &= Y_1(t), \qquad
+\sinh r(t)\sin s(t) = Y_2(t) = \beta(t)\sinh r_2 \sin L, \\
+\sinh r(t)\sin(L - s(t)) &= \alpha(t)\sinh r_1 \sin L,
+\end{aligned} \tag{5.6}
+\end{equation}
+so $s(t) \in [0, L]$, $v(t) \in \Omega$, and $\gamma(t) = (r(t), v(t)) \in X_\Omega$ with $\gamma(0) = z_1$ and $\gamma(1) = z_2$. Since $|v(s) - v(t)| = |s(s) - s(t)|$, (5.5) and (5.6) give $\cosh d_g(\gamma(s), \gamma(t)) = Y_0(s)Y_0(t) - Y_1(s)Y_1(t) - Y_2(s)Y_2(t) = \cosh(|s - t|d)$, hence $d_g(\gamma(s), \gamma(t)) = |s - t|d$. Moreover, for any $u \in \mathbb{R}^k$ with $|v_1 - u| \le \pi$ and $|v_2 - u| \le \pi$, multiplying Lemma 3.1 (with $\lambda = s(t)/L$) by $\sinh r(t) > 0$ and inserting (5.6) yields
+\begin{equation}
+\sinh r(t)\cos|v(t) - u| \ge \alpha(t)\sinh r_1 \cos|v_1 - u| + \beta(t)\sinh r_2 \cos|v_2 - u|. \tag{5.7}
+\end{equation}
+For any $z = (r, v) \in X_\Omega$, combining $\cosh r(t) = \alpha(t)\cosh r_1 + \beta(t)\cosh r_2$ with (5.7) (multiplied by $-\sinh r < 0$) and clearing $\sinh d > 0$ yields the global $\mathrm{CAT}(-1)$ segment inequality
+\begin{equation}
+\sinh(d)\cosh d_g\bigl(z, \gamma(t)\bigr) \le \sinh\bigl((1 - t)d\bigr)\cosh d_g(z, z_1) + \sinh(t d)\cosh d_g(z, z_2). \tag{5.8}
+\end{equation}
+
+To deduce the triangle inequality for $d_g$, let $z_1, z_2, z_3 \in X_\Omega$ with $a = d_g(z_2, z_1) > 0$, $b = d_g(z_2, z_3) > 0$, and $c = d_g(z_1, z_3) > 0$, and suppose for contradiction that $a + b < c$. Putting $t = a/(a + b) \in (0, 1)$, we have $a < t c$ and $b < (1 - t)c$, so (5.8) gives
+\begin{align*}
+\sinh c &\le \sinh\bigl((1 - t)c\bigr)\cosh a + \sinh(t c)\cosh b \\
+&< \sinh\bigl((1 - t)c\bigr)\cosh(t c) + \sinh(t c)\cosh\bigl((1 - t)c\bigr) = \sinh c,
+\end{align*}
+a contradiction. Thus $(X_\Omega, d_g)$ is a metric space. Setting $t = 1/2$ in (5.8) and dividing by $\sinh(d/2) > 0$ (using $\sinh d = 2\sinh(d/2)\cosh(d/2)$) yields global $\mathrm{CAT}(-1)$ comparison (1.8); global $\mathrm{CAT}(0)$ comparison and unique geodesicity then follow from Corollary 2.2 and Lemma 2.3. Continuity of the coordinate bijection $(X_\Omega, d_g) \leftrightarrow (0, \infty) \times \Omega$, local compactness, contractibility, simple connectedness, and incompleteness (via $z_j = (1/(j + 1), v_0)$, which obeys $d_g(z_i, z_j) = |1/(i + 1) - 1/(j + 1)|$) follow exactly as in Proposition 4.1, using (5.1) for $|r_1 - r_2| \le d_g(z_1, z_2)$ and $|v_1 - v_2| = \arccos\bigl((\cosh r_1 \cosh r_2 - \cosh d_g(z_1, z_2))/(\sinh r_1 \sinh r_2)\bigr)$.
+\end{proof}
+
+\subsection{\texorpdfstring{Levi-Civita connection, sectional curvature, arc length, and $C^2$ geodesics}{Levi-Civita connection, sectional curvature, arc length, and C2 geodesics}}
+
+\begin{proof}[Proof of Theorem 1.1(iii)--(iv)]
+On the global coordinate chart $(0, \infty) \times \Omega \subset \mathbb{R} \times \mathbb{R}^k$, define the symmetric Christoffel bilinear form
+\begin{equation}
+\Gamma_{(r, v)}\bigl((u_r, u'), (w_r, w')\bigr) = \bigl(-\sinh r \cosh r\,\langle u', w' \rangle,\; \coth r\,(u_r w' + w_r u')\bigr) \tag{5.9}
+\end{equation}
+and the covariant derivative $(\nabla_X Y)(z) = DY(z)(X(z)) + \Gamma_z(X(z), Y(z))$. Symmetry of $\Gamma_z$ gives $\nabla_X Y - \nabla_Y X = [X, Y]$, and differentiating (1.9) yields
+\[
+X\bigl(g(Y, Z)\bigr) = g(\nabla_X Y, Z) + g(Y, \nabla_X Z),
+\]
+since the extra terms $2\sinh r \cosh r\,X_r \langle Y', Z' \rangle$ agree identically with $\sinh^2 r \cdot \coth r \cdot 2 X_r \langle Y', Z' \rangle$, while the mixed terms $\mp \sinh r \cosh r\,\langle X', Y' \rangle Z_r$ cancel. Hence $\nabla$ is the exact Levi-Civita connection of $g$ (cf. Bishop and O'Neill \cite{BishopONeill1969}).
+
+For constant coordinate vector fields $u = (u_r, u')$ and $w = (w_r, w')$, we have $[u, w] = 0$, $D_u(\Gamma_z(w, w)) = \bigl(-(\cosh^2 r + \sinh^2 r)|w'|^2 u_r,\; -2\sinh^{-2}(r)\,u_r w_r w'\bigr)$, and $D_w(\Gamma_z(u, w)) = \bigl(-(\cosh^2 r + \sinh^2 r)\langle u', w' \rangle w_r,\; -\sinh^{-2}(r)\,w_r(u_r w' + w_r u')\bigr)$. Substituting into $R(u, w)w = D_u\Gamma_z(w, w) + \Gamma_z(u, \Gamma_z(w, w)) - D_w\Gamma_z(u, w) - \Gamma_z(w, \Gamma_z(u, w))$ and using $\cosh^2 r - \sinh^2 r = 1$ yields
+\[
+R(u, w)w = \Bigl(-\sinh^2 r\bigl(u_r |w'|^2 - w_r \langle u', w' \rangle\bigr),\; \bigl(u_r w_r + \cosh^2 r\,\langle u', w' \rangle\bigr)w' - \bigl(w_r^2 + \cosh^2 r\,|w'|^2\bigr)u'\Bigr).
+\]
+Taking the $g_z$-inner product with $u$ and comparing with the squared $g_z$-area
+\begin{equation}
+A_g(u, w) = g_z(u, u)g_z(w, w) - g_z(u, w)^2 = \sinh^2(r)\,|u_r w' - w_r u'|^2 + \sinh^4(r)\,\bigl(|u'|^2 |w'|^2 - \langle u', w' \rangle^2\bigr) \tag{5.10}
+\end{equation}
+gives $g_z(R(u, w)w, u) = -A_g(u, w) - \sinh^2(r)\bigl(|u'|^2 |w'|^2 - \langle u', w' \rangle^2\bigr) = -\coth^2(r)\,A_g(u, w) + |u_r w' - w_r u'|^2$. Dividing by $A_g(u, w) > 0$ yields both identities in (1.14). By Cauchy--Schwarz, $|u'|^2 |w'|^2 - \langle u', w' \rangle^2 \ge 0$ (and equals $0$ when $k = 1$), while $|u_r w' - w_r u'|^2 \ge 0$, establishing (1.15); evaluating on $u = (1, 0)$, $w = (0, e_1)$ ($|e_1| = 1$) gives $K_z(u, w) = -1$, and evaluating on $u = (0, e_1)$, $w = (0, e_2)$ ($|e_1| = |e_2| = 1$, $\langle e_1, e_2 \rangle = 0$, $k \ge 2$) gives $K_z(u, w) = -\coth^2 r$.
+
+Next, let $\gamma(t) = (r(t), v(t))$ be any $C^1$ curve $[0, 1] \to X_\Omega$ with $\gamma(0) = z_1 = (r_1, v_1)$ and $\gamma(1) = z_2 = (r_2, v_2)$. To prove $d_g(z_1, z_2) \le \int_0^1 \|\gamma'(t)\|_{g_{\gamma(t)}}\,dt$ without corner singularities when $\gamma(t)$ crosses $z_1$ or $v_1$, fix any $\varepsilon > 0$ and define the $C^1$ regularized functions $\Theta_\varepsilon(t) = \sqrt{|v(t) - v_1|^2 + \varepsilon^2} > 0$,
+\[
+B_\varepsilon(t) = \cosh r_1 \cosh r(t) \cosh\varepsilon - \sinh r_1 \sinh r(t)\cos\Theta_\varepsilon(t), \qquad F_\varepsilon(t) = \mathrm{arcosh}\bigl(B_\varepsilon(t)\bigr).
+\]
+Since $\cosh\varepsilon > 1$ and $\cos\Theta_\varepsilon(t) \le 1$, we have $B_\varepsilon(t) \ge \cosh(r(t) - r_1) + \cosh r_1 \cosh r(t)(\cosh\varepsilon - 1) > 1$ for all $t \in [0, 1]$, so $F_\varepsilon \in C^1([0, 1])$ with $F_\varepsilon'(t) = \bigl(P(t)r'(t) + Q_s(t)\sinh r(t)\,\Theta_\varepsilon'(t)\bigr)/\sqrt{B_\varepsilon(t)^2 - 1}$, where $P = \cosh r_1 \sinh r \cosh\varepsilon - \sinh r_1 \cosh r \cos\Theta_\varepsilon$ and $Q_s = \sinh r_1 \sin\Theta_\varepsilon$. Direct expansion using $\cosh^2 - \sinh^2 = 1$ and $\cos^2 + \sin^2 = 1$ yields the exact identity
+\begin{equation}
+\bigl(B_\varepsilon(t)^2 - 1\bigr) - \bigl(P(t)^2 + Q_s(t)^2\bigr) = \cosh^2(r_1)\sinh^2(\varepsilon) > 0. \tag{5.11}
+\end{equation}
+Since $|\Theta_\varepsilon'(t)| = |\langle v(t) - v_1, v'(t) \rangle|/\Theta_\varepsilon(t) \le |v'(t)|$, Cauchy--Schwarz and (5.11) give
+\[
+F_\varepsilon'(t) \le \sqrt{r'(t)^2 + \sinh^2 r(t)\,\Theta_\varepsilon'(t)^2} \le \sqrt{r'(t)^2 + \sinh^2 r(t)\,|v'(t)|^2} = \|\gamma'(t)\|_{g_{\gamma(t)}}
+\]
+for every $t \in [0, 1]$. Integrating over $[0, 1]$ yields $F_\varepsilon(1) - F_\varepsilon(0) \le \int_0^1 \|\gamma'(t)\|_{g_{\gamma(t)}}\,dt$, and sending $\varepsilon \to 0^+$ (so $F_\varepsilon(1) \to d_g(z_1, z_2)$ and $F_\varepsilon(0) \to 0$) yields $d_g(z_1, z_2) \le \int_0^1 \|\gamma'(t)\|_{g_{\gamma(t)}}\,dt$.
+
+For attainment and $C^2$ Levi-Civita uniqueness, the geodesic equation $\gamma'' + \Gamma_\gamma(\gamma', \gamma') = 0$ reads
+\begin{equation}
+r''(t) = \sinh r(t)\cosh r(t)\,|v'(t)|^2, \qquad v''(t) + 2\coth r(t)\,r'(t)\,v'(t) = 0. \tag{5.12}
+\end{equation}
+When $v_1 = v_2$, the affine curve $\gamma(t) = ((1 - t)r_1 + t r_2, v_1)$ is smooth, solves (5.12), and has constant speed $|r_2 - r_1| = d_g(z_1, z_2)$. When $v_1 \ne v_2$, let $Y_0, Y_1, Y_2$ be given by (5.4) with $L = |v_1 - v_2| \in (0, \pi)$ and $d = d_g(z_1, z_2) > 0$, set $S(t) = \sqrt{Y_1(t)^2 + Y_2(t)^2}$, and notice the constant planar angular momentum
+\begin{equation}
+Y_1(t)Y_2'(t) - Y_2(t)Y_1'(t) = \frac{d\sinh r_1 \sinh r_2 \sin L}{\sinh d} = A_{\mathrm{ang}} > 0, \tag{5.13}
+\end{equation}
+which guarantees $S(t) > 0$ on all of $\mathbb{R}$ and $S(t) + Y_1(t) > 0$ on an open neighborhood of $[0, 1]$. Hence $r(t) = \log(Y_0(t) + S(t)) = \mathrm{arcosh}(Y_0(t))$ and $s(t) = 2\arctan\bigl(Y_2(t)/(S(t) + Y_1(t))\bigr) \in [0, L]$ are smooth on $[0, 1]$ with $r' = Y_0'/S$, $s' = A_{\mathrm{ang}}/S^2$, $(r')^2 + S^2(s')^2 = (Y_0'^2 + A_{\mathrm{ang}}^2)/S^2 = d^2$ (since $Y_0'^2 - Y_1'^2 - Y_2'^2 = -d^2$ and $Y_0 Y_0' = Y_1 Y_1' + Y_2 Y_2'$), $r'' = Y_0 A_{\mathrm{ang}}^2 / S^3 = \sinh r \cosh r\,(s')^2$, and $s'' = -2(Y_0/S)r' s' = -2\coth r\,r' s'$. Thus $\gamma(t) = (r(t), (1 - s(t)/L)v_1 + (s(t)/L)v_2)$ is a smooth solution of (5.12) of constant speed $d$ and length $d$. Conversely, if $\eta = (\tilde{r}, \tilde{v}) : [0, 1] \to X_\Omega$ is any $C^2$ solution of (5.12) with $\eta(0) = z_1$ and $\eta(1) = z_2$, then $J(t) = \sinh^2(\tilde{r}(t))\,\tilde{v}'(t)$ and $E(t) = \tilde{r}'(t)^2 + \sinh^2(\tilde{r}(t))|\tilde{v}'(t)|^2$ have vanishing derivative on $(0, 1)$ and are therefore constant on $[0, 1]$, giving $\tilde{v}(t) = v_1 + \varphi(t)J(0)$ where $\varphi(t) = \int_0^t \sinh^{-2}(\tilde{r}(\tau))\,d\tau$ ($\varphi(1) > 0$). If $v_1 = v_2$, then $J(0) = 0$, $\tilde{v} \equiv v_1$, $\tilde{r}'' \equiv 0$, and $\eta = \gamma$. If $v_1 \ne v_2$, then $|J(0)| = L/\varphi(1) > 0$, $c = \sqrt{E(0)} > 0$, and with $\tilde{s}(t) = |J(0)|\varphi(t) \in [0, L]$ the Minkowski components $Z = (\cosh\tilde{r}, \sinh\tilde{r}\cos\tilde{s}, \sinh\tilde{r}\sin\tilde{s})$ satisfy the linear system $Z'' = c^2 Z$ on $(0, 1)$ with boundary values $Z(0) = (\cosh r_1, \sinh r_1, 0)$ and $Z(1) = (\cosh r_2, \sinh r_2 \cos L, \sinh r_2 \sin L)$. By the maximum principle on $[0, 1]$, the unique solution of $W'' = c^2 W$ with $W(0) = W(1) = 0$ is $W \equiv 0$, so $Z(t) = \bigl(\sinh((1 - t)c)Z(0) + \sinh(t c)Z(1)\bigr)/\sinh c$. Evaluating $Z_0(1/2)^2 - Z_1(1/2)^2 - Z_2(1/2)^2 = 1$ gives $2\cosh^2(c/2) - 1 = \cosh d$, hence $c = d$, $Z = Y$, $\tilde{r} = r$, $\tilde{s} = s$, and $\eta = \gamma$ on $[0, 1]$.
+\end{proof}
+
+\subsection{\texorpdfstring{Radial $1$-strong convexity, directional-cosine criterion, exhaustion, and gradient flow}{Radial 1-strong convexity, directional-cosine criterion, exhaustion, and gradient flow}}
+
+\begin{lemma}[Radial $1$-strong convexity and hyperbolic directional-cosine bounds]
+Fix $r_0 > 0$ and $\theta \in [0, \pi]$, and define
+\begin{equation}
+h(r) = \frac{1}{2}\,\mathrm{arcosh}\bigl(\cosh r \cosh r_0 - \sinh r \sinh r_0 \cos\theta\bigr)^2, \qquad r \ge 0. \tag{5.14}
+\end{equation}
+Then $h$ is $1$-strongly convex on $[0, \infty)$, satisfies $h(0) = \frac{1}{2}r_0^2$, $h'(0^+) = -r_0 \cos\theta$, and obeys
+\begin{equation}
+h(r) \ge \frac{1}{2}\,r_0^2 - r_0 r \cos\theta + \frac{1}{2}\,r^2 \quad (r \ge 0), \qquad
+h'(r) \ge -r_0 \cos\theta + r \quad (r > 0), \tag{5.15}
+\end{equation}
+where $h$ is differentiable at every $r > 0$ (including at $r = r_0$ when $\theta = 0$, where $h(r) = \frac{1}{2}(r - r_0)^2$ and $h'(r) = r - r_0 = -r_0 \cos 0 + r$).
+\end{lemma}
+
+\begin{proof}
+In the Minkowski hyperboloid $\mathbb{H}^2$, set $P(r) = (\cosh r, \sinh r, 0)$ and $Q = (\cosh r_0,\allowbreak \sinh r_0 \cos\theta,\allowbreak \sinh r_0 \sin\theta)$, so $h(r) = \frac{1}{2} d_{\mathbb{H}}(P(r), Q)^2$ and $d_{\mathbb{H}}(P(r_1), P(r_2)) = |r_1 - r_2|$. For any $r_1, r_2 \ge 0$, linearity of the Minkowski inner product gives the exact identity $2\cosh(|r_1 - r_2|/2)\,\allowbreak\cosh d_{\mathbb{H}}(P((r_1 + r_2)/2), Q) = \cosh d_{\mathbb{H}}(P(r_1), Q) + \cosh d_{\mathbb{H}}(P(r_2), Q)$, so Lemma 2.1 yields $h((r_1 + r_2)/2) \le \frac{1}{2}(h(r_1) + h(r_2)) - \frac{1}{8}(r_2 - r_1)^2$. Thus $r \mapsto h(r) - \frac{1}{2}r^2$ is continuous and midpoint-convex, hence convex, on $[0, \infty)$:
+\begin{equation}
+h\bigl((1 - t)r_1 + t r_2\bigr) \le (1 - t)\,h(r_1) + t\,h(r_2) - \frac{1}{2}\,t(1 - t)(r_2 - r_1)^2 \qquad (r_1, r_2 \ge 0,\; t \in [0, 1]). \tag{5.16}
+\end{equation}
+At $r = 0$, $A(r) = \cosh r \cosh r_0 - \sinh r \sinh r_0 \cos\theta$ equals $\cosh r_0 > 1$ with $A'(0) = -\sinh r_0 \cos\theta$, so $h$ is smooth near $0$ with $h(0) = \frac{1}{2}r_0^2$ and $h'(0) = r_0 A'(0)/\sqrt{\cosh^2 r_0 - 1} = -r_0 \cos\theta$. Likewise, for $r > 0$, if $\theta = 0$ then $h(r) = \frac{1}{2}(r - r_0)^2$ is smooth with $h'(r) = r - r_0$, while if $\theta \in (0, \pi]$ then $A(r) > 1$ by (5.1) and $h$ is smooth at $r$. Setting $(r_1, r_2) = (0, r)$ in (5.16), dividing by $t r > 0$, and sending $t \to 0^+$ gives $-r_0 \cos\theta = h'(0) \le (h(r) - h(0) - \frac{1}{2}r^2)/r$, the first inequality in (5.15). Setting $(r_1, r_2) = (r, 0)$ in (5.16), dividing by $t r > 0$, and sending $t \to 0^+$ gives $h'(r) \ge (h(r) - h(0) + \frac{1}{2}r^2)/r \ge -r_0 \cos\theta + r$, the second inequality in (5.15).
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem 1.3]
+By Proposition 4.1 and Proposition 4.2(i), it remains only to show (a) $\Leftrightarrow$ (c) for $p_i^H = (r_i, u_i) \in X_\Omega$ with $w_i > 0$, $\sum_{i=1}^m w_i = 1$. Put $F_0 = \frac{1}{2}\sum_{i=1}^m w_i r_i^2$ and $P = \mathrm{conv}\{u_1, \dots, u_m\} \subseteq \Omega$. Summing the first inequality in (5.15) against $w_i$ gives the cone-comparison lower bound
+\begin{equation}
+f_{p^H, w}(r, v) \ge F_0 + \frac{1}{2}\,r^2 - r\,G(v) \qquad \text{for all } (r, v) \in X_\Omega, \tag{5.17}
+\end{equation}
+while for each fixed $v \in \Omega$ the ray function $\varphi_v(r) = f_{p^H, w}(r, v)$ extends smoothly to $r = 0$ with $\varphi_v(0) = F_0$ and $\varphi_v'(0^+) = -G(v)$. If (c) fails, then $G(q) \le 0$ for all $q \in P$, hence $G(v) \le G(\pi_P(v)) \le 0$ for all $v \in \Omega$, so for every $(r, v) \in X_\Omega$ we have $f_{p^H, w}(r, v) \ge F_0 + \frac{1}{2}r^2 > F_0 = \lim_{s \to 0^+} f_{p^H, w}(s, v)$, and no barycenter exists. Conversely, if $G(v_0) > 0$ for some $v_0 \in P$, then $\varphi_{v_0}'(0^+) = -G(v_0) < 0$, so there exists $r_1 > 0$ with $f_{p^H, w}(r_1, v_0) = F_0 - \varepsilon < F_0$ ($\varepsilon > 0$). Put $M_{\max} = 1 + \sum_{i=1}^m w_i r_i > 0$ (so $G(v) \le M_{\max}$ everywhere), $r_{\min} = \min\bigl(r_1, \varepsilon/(2 M_{\max})\bigr) > 0$, and $r_{\max} = \max(r_1, 2 M_{\max})$. Let $x_* \in [r_{\min}, r_{\max}] \times P$ minimize the continuous function $f_{p^H, w}$ on the compact cylinder $[r_{\min}, r_{\max}] \times P$, so $f_{p^H, w}(x_*) \le F_0 - \varepsilon$. For any $z = (r, v) \in X_\Omega$, put $q = \pi_P(v) \in P$: since $|q - u_i| \le |v - u_i| < \pi$, monotonicity of $\cos$ and $\mathrm{arcosh}$ gives $f_{p^H, w}(r, q) \le f_{p^H, w}(r, v)$. If $r < r_{\min}$, then (5.17) gives $f_{p^H, w}(r, q) \ge F_0 - r M_{\max} > F_0 - \varepsilon/2 > f_{p^H, w}(x_*)$; if $r > r_{\max}$, then $r > 2 M_{\max}$ and (5.17) gives $f_{p^H, w}(r, q) \ge F_0 + \frac{1}{2}r(r - 2 M_{\max}) > F_0 > f_{p^H, w}(x_*)$; and if $r \in [r_{\min}, r_{\max}]$, then $(r, q) \in [r_{\min}, r_{\max}] \times P$ so $f_{p^H, w}(x_*) \le f_{p^H, w}(r, q) \le f_{p^H, w}(r, v)$. Thus $x_*$ is a global barycenter in $X_\Omega$.
+\end{proof}
+
+\begin{proposition}[Hyperbolic half-space compact convex exhaustion]
+If $\Omega \subset \mathbb{R}^k$ is an admissible link with $\mathrm{rad}(\Omega) \le \pi/2$, then $(X_\Omega, d_g)$ admits a compact geodesically convex exhaustion.
+\end{proposition}
+
+\begin{proof}
+As in Proposition 4.2(ii), pick $c_* \in \mathbb{R}^k$ with $|v - c_*| < \pi/2$ (hence $\cos|v - c_*| > 0$) for all $v \in \Omega$, let $(P_j)_{j \ge 0}$ be an inner-parallel compact convex exhaustion of $\Omega$, set $\varepsilon_j = 1/(j + 2) \in (0, 1/2]$, and define
+\begin{equation}
+K_j^H = \bigl\{(r, v) \in X_\Omega : v \in P_j,\; \sinh r \cos|v - c_*| \ge \varepsilon_j \cosh r,\; r \le j + 2\bigr\}. \tag{5.18}
+\end{equation}
+Each $K_j^H$ is compact (note $\tanh r \cos|v - c_*| \ge \varepsilon_j$ forces $\sinh r > 0$, keeping $r$ uniformly bounded away from $0$), satisfies $K_j^H \subseteq \mathrm{int}(K_{j+1}^H)$, and $\bigcup_{j=0}^\infty K_j^H = X_\Omega$ because $\tanh r \cos|v - c_*| > 0$ at every $(r, v) \in X_\Omega$. To verify geodesic convexity, take $z_1 = (r_1, v_1), z_2 = (r_2, v_2) \in K_j^H$ and $t \in (0, 1)$, and let $\gamma(t) = (r(t), v(t))$ be the unique constant-speed geodesic. If $v_1 = v_2$, then $r(t) = (1 - t)r_1 + t r_2 \in [\min(r_1, r_2), j + 2]$ and monotonicity of $\tanh$ preserves $\tanh r \cos|v_1 - c_*| \ge \varepsilon_j$. If $v_1 \ne v_2$, then $v(t) \in P_j$ by convexity of $P_j$; applying (5.7) with $u = c_*$ (where $\alpha(t), \beta(t) > 0$) yields
+\begin{align*}
+\sinh r(t)\cos|v(t) - c_*| &\ge \alpha(t)\sinh r_1 \cos|v_1 - c_*| + \beta(t)\sinh r_2 \cos|v_2 - c_*| \\
+&\ge \varepsilon_j\bigl(\alpha(t)\cosh r_1 + \beta(t)\cosh r_2\bigr) = \varepsilon_j \cosh r(t);
+\end{align*}
+and because $\alpha(t) + \beta(t) = \cosh\bigl((\tfrac{1}{2} - t)d\bigr)/\cosh(d/2) \le 1$, we have $\cosh r(t) = \alpha(t)\cosh r_1 + \beta(t)\cosh r_2 \le (\alpha(t) + \beta(t))\cosh(j + 2) \le \cosh(j + 2)$, hence $r(t) \le j + 2$. (Geometrically, the lower barrier $\tanh r \cos|v - c_*| \ge \varepsilon_j$ is an exact hyperbolic half-space pulled back from the horospherical direction $c_*$.) Thus every $K_j^H$ is geodesically convex.
+\end{proof}
+
+\begin{proposition}[Absence of critical points and finite-time gradient-flow blowup]
+Let $\Omega \subset \mathbb{R}^k$ be an admissible link, let $q_i = (r_i, u_i) \in X_\Omega$ ($1 \le i \le m$), and let $w_i \ge 0$ with $\sum_{i=1}^m w_i = 1$. Suppose there exists $C > 0$ such that $\sum_{i=1}^m w_i r_i \cos|v - u_i| \le -C$ for all $v \in \Omega$, and set $F(z) = \frac{1}{2}\sum_{i=1}^m w_i\,d_g(z, q_i)^2$. Then $F$ is Frechet differentiable at every $z = (r, v) \in X_\Omega$ with $\partial_r F(r, v) \ge C + r > 0$ and $dF(z) \ne 0$, and every negative Riemannian gradient-flow trajectory $c : [0, T) \to X_\Omega$ (with $T > 0$, $c$ continuous on $[0, T)$ and differentiable on $(0, T)$, $c(0) = (r_{\mathrm{init}}, v_{\mathrm{init}})$, and $g_{c(t)}(c'(t), u) = -dF_{c(t)}(u)$ for all $t \in (0, T)$ and $u \in \mathbb{R} \times \mathbb{R}^k$) satisfies $T \le \log(1 + r_{\mathrm{init}}/C)$.
+\end{proposition}
+
+\begin{proof}
+Each single-point squared distance $\psi_i(z) = d_g(z, q_i)^2$ is Frechet differentiable at every $z \in X_\Omega$: if $z = q_i$, then $d_g(q_i + h, q_i)^2 = O(|h|^2)$ as $h \to 0$ (since $\mathrm{arcosh}(1 + x)^2 \le 2x$ for $x \ge 0$ and $\cosh(r_i + h_r)\cosh r_i - \sinh(r_i + h_r)\sinh r_i \cos|h'| - 1 = 2\sinh^2(h_r/2) + \sinh(r_i + h_r)\sinh r_i\,(1 - \cos|h'|) = O(|h|^2)$), giving $d\psi_i(q_i) = 0$; if $z \ne q_i$, then the argument of $\mathrm{arcosh}$ strictly exceeds $1$ at $z$, while $v \mapsto \cos|v - u_i|$ is differentiable everywhere on $\mathbb{R}^k$ (with derivative $0$ at $v = u_i$ because $1 - \cos|h'| \le |h'|^2$, and smooth for $v \ne u_i$). Hence $F$ is Frechet differentiable on all of $X_\Omega$. Summing the second inequality in (5.15) against $w_i$ yields
+\begin{equation}
+dF_{(r, v)}(1, 0) = \partial_r F(r, v) \ge -\sum_{i=1}^m w_i r_i \cos|v - u_i| + r \ge C + r > 0, \tag{5.19}
+\end{equation}
+so $dF(z) \ne 0$ for every $z \in X_\Omega$. Now let $c(t) = (r(t), v(t))$ be any negative gradient-flow trajectory on $[0, T)$. Testing $g_{c(t)}(c'(t), u) = -dF_{c(t)}(u)$ against the unit radial vector $u = (1, 0)$ and substituting (5.19) yields the differential inequality
+\begin{equation}
+r'(t) = -\partial_r F\bigl(r(t), v(t)\bigr) \le -\bigl(C + r(t)\bigr), \qquad t \in (0, T). \tag{5.20}
+\end{equation}
+Consequently $\Phi(t) = \log(C + r(t)) + t$ is continuous on $[0, T)$ and differentiable on $(0, T)$ with $\Phi'(t) = r'(t)/(C + r(t)) + 1 \le 0$. By the mean value theorem, for every $s \in (0, T)$, $\log C + s < \log(C + r(s)) + s = \Phi(s) \le \Phi(0) = \log(C + r_{\mathrm{init}})$, so $s \le \log((C + r_{\mathrm{init}})/C) = \log(1 + r_{\mathrm{init}}/C)$. Letting $s \uparrow T$ gives $T \le \log(1 + r_{\mathrm{init}}/C)$.
+\end{proof}
+
+\section{Proofs of the Main Disproof, Circumradius Classification, and Staircase}
+
+Before assembling Theorems 1.2, 1.4, and 1.5, observe a general fact on any $\mathrm{CAT}(0)$ metric space $(X, d)$: if $(K_j)_{j \ge 0}$ is a compact geodesically convex exhaustion of $X$ with $K_j \subseteq \mathrm{int}(K_{j+1})$, then every compact subset $S \subseteq X$ is covered by the open sets $\{\mathrm{int}(K_{j+1})\}_{j \ge 0}$, hence by finitely many of them, and therefore satisfies $S \subseteq K_N$ for a single index $N$; and if a finite configuration $p_1, \dots, p_m \in X$ lies in any compact (hence complete) geodesically convex set $K \subseteq X$, then Theorem 1.6(i) produces a unique global barycenter in $K$ for every probability weighting $w$.
+
+\begin{proof}[Proof of Theorem 1.2]
+Let $k \ge 2$, $3 \le m \le k + 1$, $D_*(m) < s < D < \pi$, and $r_0 > 0$. Apply Lemma 3.5 to obtain the admissible link $\Omega \subset \mathbb{R}^k$ with $\mathrm{diam}(\Omega) = D$, $0 \in \Omega$, and the regular $(m-1)$-simplex $u_1, \dots, u_m \in \Omega$ of edge length $s$ and circumradius $R > \pi/2$ obeying (3.6) with $c_0 = -(\cos(s/2))^{m-1}\cos R > 0$. Set $p_i = (r_0, u_i) \in X_\Omega$ and $w_i = 1/m$. Then $G(v) = \frac{r_0}{m}\sum_{i=1}^m \cos|v - u_i| \le -c_0 r_0$ for all $v \in \Omega$, so (5.17) yields (1.17): $f_\mu(r, v) \ge \frac{1}{2}r_0^2 + c_0 r_0 r + \frac{1}{2}r^2 > \frac{1}{2}r_0^2$, while $\lim_{r \to 0^+} f_\mu(r, 0) = \frac{1}{2}r_0^2$, giving $\inf_{X_\Omega} f_\mu = \frac{1}{2}r_0^2$ and showing that neither $f_{p, w}$ nor the empirical Borel probability measure $\mu = \frac{1}{m}\sum_{i=1}^m \delta_{p_i}$ (whose support $\{p_1, \dots, p_m\}$ is finite and hence compact) admits a barycenter in $X_\Omega$. By the observation above, $\{p_1, \dots, p_m\}$ cannot be enclosed in any compact geodesically convex subset of $X_\Omega$, and $X_\Omega$ admits no compact geodesically convex exhaustion. Finally, Proposition 5.3 with $C = c_0 r_0 > 0$ establishes $df_\mu(z) \ne 0$ for all $z \in X_\Omega$ and the strict finite-time escape bound (1.18).
+\end{proof}
+
+\begin{proof}[Proof of Theorem 1.4]
+By Proposition 5.2 and Proposition 4.2(ii), (i) implies both (ii) and (iii). By the preceding $\mathrm{CAT}(0)$ enclosure remark and Theorem 1.6(i), (ii) $\Rightarrow$ (iv) $\Rightarrow$ (v) and (iii) $\Rightarrow$ (vi). It remains to prove the last assertion of Theorem 1.4, which simultaneously yields (v) $\Rightarrow$ (i) and (vi) $\Rightarrow$ (i). Assume $\mathrm{rad}(\Omega) > \pi/2$ and $r_0 > 0$. By Lemma 3.3, there exist $1 \le m \le k + 1$, $u_1, \dots, u_m \in \Omega$, and $R_* > \pi/2$ with $\max_i |v - u_i| \ge R_*$ for all $v \in \mathbb{R}^k$. Since $|u_i - u_j| < \pi$ and $|v - u_i| < \pi$ for all $v \in \Omega$, Lemma 3.4 provides probability weights $w_1, \dots, w_m \ge 0$ with $\sum_{i=1}^m w_i = 1$ and $c_0 > 0$ such that $\sum_{i=1}^m w_i \cos|v - u_i| \le -c_0$ for all $v \in \Omega$. Restricting to the nonempty subset $S = \{i : w_i > 0\}$ leaves both the Frechet energy and the weighted cosine sum $G(v) = r_0 \sum_{i \in S} w_i \cos|v - u_i| \le -c_0 r_0 < 0$ unchanged; since $\mathrm{conv}\{u_i : i \in S\} \subseteq \Omega$, condition (c) of Theorem 1.3 fails, so $\sum_{i=1}^m w_i \delta_{(r_0, u_i)}$ has no barycenter in either $X_\Omega$ or $C_0^*(\Omega)$. (Note also that Theorem 1.6(i) shows $m \ge 3$ automatically, so $\mathrm{rad}(\Omega) > \pi/2$ can only occur when $k \ge 2$.)
+\end{proof}
+
+\begin{proof}[Proof of Theorem 1.5]
+Since $m/(2(m - 1)) = \frac{1}{2} + \frac{1}{2(m - 1)}$ is strictly decreasing for $m \ge 2$, equals $1$ at $m = 2$ and $3/4$ at $m = 3$, and converges to $1/2$ as $m \to \infty$, the basic properties of $D_*(m)$ are immediate.
+
+(i) If $k \ge 1$ and $\mathrm{diam}(\Omega) \le D \le D_*(k + 1)$, Lemma 3.2 gives
+\[
+\mathrm{rad}(\Omega) \le \sqrt{\frac{k}{2(k + 1)}}\,D \le \sqrt{\frac{k}{2(k + 1)}} \cdot \pi\sqrt{\frac{k + 1}{2k}} = \frac{\pi}{2},
+\]
+and Theorem 1.4 applies.
+
+(ii) When $k = 1$, every admissible link $\Omega \subset \mathbb{R}$ satisfies $\mathrm{diam}(\Omega) \le \pi = D_*(2)$, so (i) and Theorem 1.1(iv) apply.
+
+(iii) Let $m \ge 3$, $k \ge m - 1$, and $D \in (D_*(m), D_*(m - 1)]$ with $D < \pi$. First, let $\Omega \subset \mathbb{R}^k$ be any admissible link with $\mathrm{diam}(\Omega) \le D$, let $\ell \le m - 1$, and take any probability weighting $w_1, \dots, w_\ell$ on points of $X_\Omega$ or $C_0^*(\Omega)$. Passing to the nonempty support $S = \{i : w_i > 0\}$ of cardinality $q = |S| \in \{1, \dots, m - 1\}$, write the active link points and radii as $u_1, \dots, u_q \in \Omega$ and $r_1, \dots, r_q > 0$. If $q = 1$, then $G(u_1) = r_1 > 0$. If $2 \le q \le m - 1$, openness of $\Omega$ ensures that $D' = \max_{1 \le i, j \le q} |u_i - u_j|$ satisfies the strict inequality $D' < D \le D_*(m - 1) \le D_*(q)$. By the cardinality Jung bound in Lemma 3.2, there exists $c \in \mathbb{R}^k$ with
+\begin{equation}
+|u_i - c| \le \sqrt{\frac{q - 1}{2q}}\,D' < \sqrt{\frac{q - 1}{2q}}\,D_*(q) = \frac{\pi}{2} \qquad \text{for all } i \in \{1, \dots, q\}. \tag{6.1}
+\end{equation}
+Let $c' = \pi_P(c) \in P = \mathrm{conv}\{u_1, \dots, u_q\}$; then $|c' - u_i| \le |c - u_i| < \pi/2$, hence $\cos|c' - u_i| > 0$ for all $i$, so $G(c') = \sum_{i=1}^q w_i r_i \cos|c' - u_i| > 0$. By Theorem 1.3 and Theorem 1.6(i), a unique barycenter exists on both $X_\Omega$ and $C_0^*(\Omega)$. Second, setting $s = \frac{1}{2}(D_*(m) + D) \in (D_*(m), D)$, Lemma 3.5 and Theorem 1.3 give an admissible link $\Omega \subset \mathbb{R}^k$ with $\mathrm{diam}(\Omega) = D$ and $u_1, \dots, u_m \in \Omega$ such that the uniform measure $\frac{1}{m}\sum_{i=1}^m \delta_{(1, u_i)}$ has $G(v) \le -c_0 < 0$ on $\Omega$ and hence has no barycenter on either $X_\Omega$ or $C_0^*(\Omega)$.
+\end{proof}
+
+\section{\texorpdfstring{The Constant-Curvature $\mathbb{H}^n$ Counterpart and Concluding Remarks}{The Constant-Curvature Hn Counterpart and Concluding Remarks}}
+
+\begin{proof}[Proof of Theorem 1.6(ii)]
+On the upper-sheet hyperboloid $\mathbb{H}^n = \{(y_0, y') \in \mathbb{R} \times \mathbb{R}^n : y_0 > 0,\,y_0^2 - |y'|^2 = 1\}$, Cauchy--Schwarz gives $\langle x', y' \rangle^2 \le (x_0^2 - 1)(y_0^2 - 1) = (x_0 y_0 - 1)^2 - (x_0 - y_0)^2 \le (x_0 y_0 - 1)^2$, so $[x, y] = x_0 y_0 - \langle x', y' \rangle \ge 1$ with equality if and only if $x = y$. For distinct $x, y \in \mathbb{H}^n$ with $d = \mathrm{arcosh}[x, y] > 0$ and $\alpha(t), \beta(t)$ as in (5.3), the curve $\gamma(t) = \alpha(t)x + \beta(t)y$ lies on $\mathbb{H}^n$ with $[\gamma(s), \gamma(t)] = \cosh((s - t)d)$ and obeys the exact linear relation $\sinh(d)\allowbreak\cosh d_{\mathbb{H}}(z, \gamma(t)) = \sinh((1 - t)d)\allowbreak\cosh d_{\mathbb{H}}(z, x) + \sinh(t d)\cosh d_{\mathbb{H}}(z, y)$ for all $z \in \mathbb{H}^n$, yielding the triangle inequality, global $\mathrm{CAT}(-1)$ comparison, global $\mathrm{CAT}(0)$ comparison, and unique geodesicity as in Section 5.1.
+
+The Beltrami--Klein projection $\mathcal{K} : \mathbb{H}^n \to B(0, 1) \subset \mathbb{R}^n$, $\mathcal{K}(y_0, y') = y_0^{-1} y'$, is a homeomorphism with inverse $\mathcal{K}^{-1}(\xi) = (1 - |\xi|^2)^{-1/2}(1, \xi)$ (for continuity of $\mathcal{K}$, note $y_0 = \cosh d_{\mathbb{H}}(y, (1, 0))$ and $|y' - x'|^2 = (y_0 - x_0)^2 + 2(\cosh d_{\mathbb{H}}(y, x) - 1)$), so $\mathbb{H}^n$ is locally compact, contractible, and simply connected. For every $t \in [0, 1]$,
+\begin{equation}
+\mathcal{K}\bigl(\gamma(t)\bigr) = (1 - \lambda(t))\,\mathcal{K}(x) + \lambda(t)\,\mathcal{K}(y), \qquad
+\lambda(t) = \frac{\beta(t)\,y_0}{\alpha(t)\,x_0 + \beta(t)\,y_0} \in [0, 1], \tag{7.1}
+\end{equation}
+with $\lambda$ continuous and $\lambda(0) = 0$, $\lambda(1) = 1$, hence $\lambda([0, 1]) = [0, 1]$. Therefore a subset $K \subseteq \mathbb{H}^n$ is geodesically convex in $(\mathbb{H}^n, d_{\mathbb{H}})$ if and only if $\mathcal{K}(K)$ is Euclidean-convex in $\mathbb{R}^n$. (Note that $B = \{y \in \mathbb{H}^n : y_0 < 2\} = \{y : d_{\mathbb{H}}(y, (1, 0)) < \mathrm{arcosh}\,2\}$ is nonempty, open, and geodesically convex by (2.3), and for $n \ge 1$ is metrically incomplete because $y_j = (2 - (j + 2)^{-1},\allowbreak \sqrt{(2 - (j + 2)^{-1})^2 - 1}\,\mathbf{e}_1) \in B$ converges to $(2, \sqrt{3}\,\mathbf{e}_1) \notin B$.)
+
+Now let $U \subseteq \mathbb{H}^n$ be any nonempty open geodesically convex subset. By restriction of geodesics, $(U, d_{\mathbb{H}})$ satisfies global $\mathrm{CAT}(-1)$ and $\mathrm{CAT}(0)$ comparison and is uniquely geodesic. Its image $V = \mathcal{K}(U) \subseteq B(0, 1)$ is nonempty, open, bounded, and Euclidean-convex, so Section 3.2 supplies an inner-parallel compact convex exhaustion $(P_j)_{j \ge 0}$ of $V$ with $P_j \subseteq \mathrm{int}(P_{j+1})$ and $\bigcup_{j=0}^\infty P_j = V$. Setting $K_j = \mathcal{K}^{-1}(P_j) \subseteq U$, each $K_j$ is compact, geodesically convex in $\mathbb{H}^n$ (hence in $U$), and satisfies $K_j \subseteq \mathcal{K}^{-1}(\mathrm{int}(P_{j+1})) \subseteq \mathrm{int}_U(K_{j+1})$ with $\bigcup_{j=0}^\infty K_j = U$. Thus $U$ admits a compact geodesically convex exhaustion. Finally, given any finitely supported probability measure or any Borel probability measure $\mu$ on $U$ vanishing outside a compact set $S \subseteq U$, the finite-subcover argument encloses the support inside a single compact (hence complete and bounded) geodesically convex set $K_N \subseteq U$, so $\mu$ has finite second moment and Theorem 1.6(i) yields a unique barycenter $\bar{x} \in U$.
+\end{proof}
+
+\begin{remark}[Role of curvature pinching]
+Theorem 1.6(ii) shows that among incomplete open geodesically convex subdomains of constant-curvature hyperbolic space $\mathbb{H}^n$ ($K = -1$), compact geodesically convex exhaustions and unique barycenters of compactly supported probability measures always exist (and by Theorem 1.5(ii), the same holds on every $2$-dimensional hyperbolic warped cone $X_\Omega$, which also has $K = -1$). In our Riemannian counterexamples $X_\Omega$ ($n \ge 3$), the sectional curvature is uniformly bounded above by $-1$ everywhere, while its lower bound $-\coth^2 r$ diverges to $-\infty$ along the incomplete frontier $r \to 0^+$ (parallel to the Weil--Petersson metric on Teichmuller space \cite{Wolpert1987,Yamada2014}, whose sectional curvature is likewise strictly negative and unbounded below near the nodal strata, though Weil--Petersson Teichmuller space satisfies the opposite exhaustion alternative). Determining whether every simply connected, uniquely geodesic, incomplete Riemannian manifold without boundary of pinched negative sectional curvature $-a^2 \le K \le -1$ (for a finite constant $a \ge 1$) admits finite barycenters or a compact geodesically convex exhaustion is a natural problem suggested by the comparison between Theorems 1.2 and 1.6(ii).
+\end{remark}
+
+\begin{remark}[Completion viewpoint]
+From the perspective of Theorem 1.6(i), the Cauchy completion $\widehat{X}_\Omega$ of $(X_\Omega, d_g)$ is the complete $\mathrm{CAT}(-1)$ warped cone obtained by adjoining the compact boundary pieces $(0, \infty) \times \partial\Omega$ (with $\mathrm{diam}(\overline{\Omega}) \le \pi$) and collapsing $\{0\} \times \overline{\Omega}$ to a single cone apex $o$ at distance $r$ from $(r, v)$. For any finitely supported probability measure $\mu = \sum_{i=1}^m w_i \delta_{(r_i, u_i)}$ ($w_i > 0$, $\sum_{i=1}^m w_i = 1$) on $X_\Omega$, the directional-cosine functional $-G(v)$ is the directional derivative of $f_{\hat{\mu}}$ along the unit-speed ray issuing from $o$ in direction $v \in \Omega$; since $\mathrm{conv}\{u_1, \dots, u_m\} \subset \Omega$ stays strictly away from $(0, \infty) \times \partial\Omega$, the unique barycenter $\hat{x} \in \widehat{X}_\Omega$ never escapes to $\partial\Omega$, and misses $X_\Omega$ if and only if $\hat{x} = o$, which occurs precisely when $\max_{v \in \mathrm{conv}\{u_1, \dots, u_m\}} G(v) \le 0$.
+\end{remark}
+
+\section{Lean 4 Formalization}
+
+All results of this paper are formalized and verified in Lean~4 against
+Mathlib (toolchain \texttt{leanprover/lean4:v4.35.0-rc2}) in the single
+source file \texttt{Mathoverflow277510.lean}, within the namespace
+\texttt{Mathoverflow277510}. Every exported theorem depends only on the
+standard foundational axioms \texttt{propext}, \texttt{Classical.choice},
+and \texttt{Quot.sound}.
+
+\begingroup
+\raggedright
+\subsection{Core definitions and geometric structures}
+Comparison inequalities, geodesicity, convexity, exhaustions, and discrete and
+measure-theoretic Frechet energies and barycenters are defined in
+\leandecl{HasCATZeroComparison} (\texttt{\#L65}), \leandecl{HasCATNegOneComparison} (\texttt{\#L73}),
+\leandecl{IsUnitGeodesic} (\texttt{\#L80}), \leandecl{IsUniquelyGeodesic} (\texttt{\#L86}),
+\leandecl{IsGeodesicallyConvex} (\texttt{\#L93}), \leandecl{HasCompactConvexExhaustion} (\texttt{\#L98}),
+\leandecl{IsProbWeights} (\texttt{\#L104}), \leandecl{frechetEnergy} (\texttt{\#L108}), \leandecl{IsFiniteBarycenter} (\texttt{\#L113}),
+\leandecl{measureFrechetEnergy} (\texttt{\#L118}), and \leandecl{IsMeasureBarycenter} (\texttt{\#L123}).
+Admissible links $\Omega \subset \mathbb{R}^k$, diameter and circumradius
+invariants, the Jung critical diameters $D_*(m)$, and the directional-cosine
+functional $G(v)$ are encoded in \leandecl{Link} (\texttt{\#L128}), \leandecl{AdmissibleLink} (\texttt{\#L131}),
+\leandecl{HasBoundedDiam} (\texttt{\#L144}), \leandecl{circumradius} (\texttt{\#L148}), \leandecl{jungCriticalDiam} (\texttt{\#L152}), and
+\leandecl{directionalCosineSum} (\texttt{\#L156}).
+The hyperbolic warped cone $X_\Omega$, the punctured Euclidean cone
+$C_0^*(\Omega)$, their coordinate projections and metric structures, the
+Riemannian metric, Levi-Civita connection, curvature tensor, sectional
+curvature, negative gradient flow, and the hyperboloid $\mathbb{H}^n$ are
+formalized in \leandecl{ConeDomain} (\texttt{\#L160}), \leandecl{HypCone} (\texttt{\#L165}), \leandecl{HypCone.toProd} (\texttt{\#L176}),
+\leandecl{hypConeDistFormula} (\texttt{\#L181}), \leandecl{hypConeMetricSpace} (\texttt{\#L4843}), \leandecl{EucCone} (\texttt{\#L186}),
+\leandecl{EucCone.toProd} (\texttt{\#L197}), \leandecl{eucConeDistFormula} (\texttt{\#L201}), \leandecl{eucConeMetricSpace} (\texttt{\#L3886}),
+\leandecl{warpedMetric} (\texttt{\#L206}), \leandecl{warpedSpeed} (\texttt{\#L210}), \leandecl{warpedCurveLength} (\texttt{\#L214}),
+\leandecl{IsAdmissibleCurve} (\texttt{\#L218}), \leandecl{warpedChristoffel} (\texttt{\#L224}), \leandecl{warpedCovDeriv} (\texttt{\#L230}),
+\leandecl{lieBracketVec} (\texttt{\#L235}), \leandecl{warpedRiemann} (\texttt{\#L240}), \leandecl{warpedSecCurv} (\texttt{\#L248}),
+\leandecl{IsLeviCivitaGeodesic} (\texttt{\#L253}), \leandecl{coordFrechetEnergy} (\texttt{\#L258}), \leandecl{IsNegGradFlow} (\texttt{\#L264}),
+\leandecl{Hyperboloid} (\texttt{\#L272}), and \leandecl{hyperboloidMetricSpace} (\texttt{\#L5192}).
+
+\subsection{Exported theorems}
+The eleven exported theorems correspond to Sections~1--7 as follows:
+\begin{enumerate}
+\item \leandecl{cat0\_barycenter\_theory} (\texttt{\#L1268}): Theorem~1.6(i) and Section~2 (unique
+  geodesicity, Cauchy-completion $\mathrm{CAT}(0)$ inheritance, discrete and
+  measure-theoretic variance inequality and existence on complete convex sets,
+  $1$- and $2$-point barycenters, compact-exhaustion measure barycenters, and
+  the completion-membership criterion).
+\item \leandecl{eucCone\_metric\_axioms} (\texttt{\#L3876}): metric-space axioms for
+  $C_0^*(\Omega)$ underlying \leandecl{eucConeMetricSpace} (\texttt{\#L3886}).
+\item \leandecl{mathoverflow\_277510\_cat0\_disproof} (\texttt{\#L4244}): universe-polymorphic negative
+  resolution of the locally compact $\mathrm{CAT}(0)$ finite-barycenter
+  problem (Section~4).
+\item \leandecl{hypCone\_metric\_axioms} (\texttt{\#L4833}): metric-space axioms for
+  $(X_\Omega, d_g)$ underlying \leandecl{hypConeMetricSpace} (\texttt{\#L4843}).
+\item \leandecl{hyperboloid\_metric\_axioms} (\texttt{\#L5179}): metric-space axioms for
+  $(\mathbb{H}^n, d_{\mathbb{H}})$ underlying
+  \leandecl{hyperboloidMetricSpace} (\texttt{\#L5192}).
+\item \leandecl{warped\_cone\_riemannian\_and\_cat\_structure} (\texttt{\#L7231}): Theorem~1.1 and
+  Section~5 (topology, simple connectedness, incompleteness, global
+  $\mathrm{CAT}(-1)$ and $\mathrm{CAT}(0)$ comparison, exact intrinsic
+  arc-length identity, global $C^2$ Levi-Civita geodesic uniqueness, torsion
+  and metric compatibility, and the sectional curvature formula (1.14) and
+  sharp bounds (1.15)).
+\item \leandecl{riemannian\_barycenter\_and\_exhaustion\_disproof} (\texttt{\#L7372}): Theorem~1.2 and
+  Proposition~5.3 (regular-simplex counterexamples on $X_\Omega$ for all
+  $n = k + 1 \ge 3$, discrete and compactly supported Borel nonexistence,
+  non-enclosure and non-exhaustion, absence of critical points, and finite-time
+  gradient-flow escape (1.18)).
+\item \leandecl{euclidean\_cone\_and\_cosine\_criterion} (\texttt{\#L7518}): Theorem~1.3, Proposition~4.1,
+  and Lemma~5.1 (topology and global $\mathrm{CAT}(0)$ structure of
+  $C_0^*(\Omega)$ and the curvature-independent directional-cosine criterion
+  unifying $X_\Omega$ and $C_0^*(\Omega)$).
+\item \leandecl{circumradius\_barycenter\_exhaustion\_iff} (\texttt{\#L7554}): Theorem~1.4,
+  Proposition~4.2(ii), and Proposition~5.2 (six-way equivalence with
+  $\mathrm{rad}(\Omega) \le \pi/2$ and finite-support failure for
+  $\mathrm{rad}(\Omega) > \pi/2$).
+\item \leandecl{jung\_critical\_diameter\_and\_support\_staircase} (\texttt{\#L7672}): Theorem~1.5 and
+  Lemma~3.2 (properties of $D_*(m)$, subcritical regime, dimension-$2$ constant
+  curvature $K = -1$ theorem, and the infinite support-size staircase).
+\item \leandecl{hyperbolic\_convex\_open\_barycenter} (\texttt{\#L7961}): Theorem~1.6(ii) and Section~7
+  (incompleteness witness and universal compact convex exhaustion and unique
+  finite and compactly supported Borel barycenters on all nonempty open
+  geodesically convex subsets $U \subseteq \mathbb{H}^n$).
+\end{enumerate}
+\endgroup
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{Afsari2011}
+B. Afsari, \emph{Riemannian $L^p$ center of mass: existence, uniqueness, and convexity}, Proc. Amer. Math. Soc. \textbf{139} (2011), no. 2, 655--673, doi:\nolinkurl{10.1090/S0002-9939-2010-10541-5}.
+
+\bibitem{AlexanderBishop1998}
+S. B. Alexander and R. L. Bishop, \emph{Warped products of Hadamard spaces}, Manuscripta Math. \textbf{96} (1998), no. 4, 487--505, doi:\nolinkurl{10.1007/s002290050078}.
+
+\bibitem{Bacak2014}
+M. Bacak, \emph{Convex Analysis and Optimization in Hadamard Spaces}, De Gruyter Ser. Nonlinear Anal. Appl., vol. 22, De Gruyter, Berlin, 2014, doi:\nolinkurl{10.1515/9783110361629}.
+
+\bibitem{Berestovskii1986}
+V. N. Berestovskii, \emph{Spaces with bounded curvature and distance geometry}, Siberian Math. J. \textbf{27} (1986), no. 1, 8--19, doi:\nolinkurl{10.1007/BF00969337}.
+
+\bibitem{BishopONeill1969}
+R. L. Bishop and B. O'Neill, \emph{Manifolds of negative curvature}, Trans. Amer. Math. Soc. \textbf{145} (1969), 1--49, doi:\nolinkurl{10.1090/S0002-9947-1969-0251664-4}.
+
+\bibitem{BridsonHaefliger1999}
+M. R. Bridson and A. Haefliger, \emph{Metric Spaces of Non-Positive Curvature}, Grundlehren Math. Wiss., vol. 319, Springer-Verlag, Berlin, 1999, doi:\nolinkurl{10.1007/978-3-662-12494-9}.
+
+\bibitem{DanzerGrunbaumKlee1963}
+L. Danzer, B. Grunbaum, and V. Klee, \emph{Helly's theorem and its relatives}, Convexity, Proc. Sympos. Pure Math., vol. 7, Amer. Math. Soc., Providence, RI, 1963, pp. 101--180, doi:\nolinkurl{10.1090/pspum/007/0157289}.
+
+\bibitem{Jost1997}
+J. Jost, \emph{Nonpositive Curvature: Geometric and Analytic Aspects}, Lectures in Math. ETH Zurich, Birkhauser Verlag, Basel, 1997, doi:\nolinkurl{10.1007/978-3-0348-8918-6}.
+
+\bibitem{Jung1901}
+H. Jung, \emph{Ueber die kleinste Kugel, die eine raumliche Figur einschliesst}, J. Reine Angew. Math. \textbf{123} (1901), 241--257, doi:\nolinkurl{10.1515/crll.1901.123.241}.
+
+\bibitem{Karcher1977}
+H. Karcher, \emph{Riemannian center of mass and mollifier smoothing}, Comm. Pure Appl. Math. \textbf{30} (1977), no. 5, 509--541, doi:\nolinkurl{10.1002/cpa.3160300502}.
+
+\bibitem{Kendall1990}
+W. S. Kendall, \emph{Probability, convexity, and harmonic maps with small image I: uniqueness and fine existence}, Proc. London Math. Soc. (3) \textbf{61} (1990), no. 2, 371--406, doi:\nolinkurl{10.1112/plms/s3-61.2.371}.
+
+\bibitem{LammersTranVanHuckemann2026}
+L. Lammers, D. Tran Van, and S. F. Huckemann, \emph{Sticky flavors}, Ann. Inst. Statist. Math. (2026), doi:\nolinkurl{10.1007/s10463-026-01008-4}.
+
+\bibitem{Ohta2007}
+S. Ohta, \emph{Convexities of metric spaces}, Geom. Dedicata \textbf{125} (2007), no. 1, 225--250, doi:\nolinkurl{10.1007/s10711-007-9159-3}.
+
+\bibitem{seub2017}
+seub, \emph{Existence of barycenter}, MathOverflow question 277510, asked July 29, 2017, \url{https://mathoverflow}.net/questions/277510.
+
+\bibitem{Sturm2003}
+K.-T. Sturm, \emph{Probability measures on metric spaces of nonpositive curvature}, Heat Kernels and Analysis on Manifolds, Graphs, and Metric Spaces (Paris, 2002), Contemp. Math., vol. 338, Amer. Math. Soc., Providence, RI, 2003, pp. 357--390, doi:\nolinkurl{10.1090/conm/338/06080}.
+
+\bibitem{Wolpert1987}
+S. A. Wolpert, \emph{Geodesic length functions and the Nielsen problem}, J. Differential Geom. \textbf{25} (1987), no. 2, 275--296, doi:\nolinkurl{10.4310/jdg/1214440853}.
+
+\bibitem{Yamada2014}
+S. Yamada, \emph{Local and global aspects of Weil-Petersson geometry}, Handbook of Teichmuller Theory, Vol. IV, IRMA Lect. Math. Theor. Phys., vol. 19, Eur. Math. Soc., Zurich, 2014, pp. 43--111, doi:\nolinkurl{10.4171/117-1/2}.
+
+\bibitem{Yokota2016}
+T. Yokota, \emph{Convex functions and barycenter on CAT(1)-spaces of small radii}, J. Math. Soc. Japan \textbf{68} (2016), no. 3, 1297--1323, doi:\nolinkurl{10.2969/jmsj/06831297}.
+\end{thebibliography}
+
+\end{document}
